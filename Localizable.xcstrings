@@ -576,6 +576,28 @@
         }
       }
     },
+    "Each JPEG is saved as baseline or progressive, whichever is smaller. Turn this off to keep each JPEG's scan type, for software that only reads one of the two." : {
+      "comment" : "Footer of the JPEG scan type setting.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni JPEG viene salvato come baseline o progressivo, scegliendo il più piccolo. Disattiva per mantenere il tipo di scansione di ogni JPEG, per i programmi che ne leggono solo uno dei due."
+          }
+        }
+      }
+    },
+    "Exhaustive FLAC search" : {
+      "comment" : "Settings toggle: FLAC tries every block size and predictor exactly, far slower.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca FLAC esaustiva"
+          }
+        }
+      }
+    },
     "Expand for fine-tuning some compression related parameters. Incorrectly set values severely degrade performance." : {
       "comment" : "Header description for the advanced settings section.",
       "localizations" : {
@@ -627,6 +649,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "File"
+          }
+        }
+      }
+    },
+    "FLAC files try every block size and predictor instead of working from estimates. They come out slightly smaller, but encoding takes many times longer." : {
+      "comment" : "Footer of the exhaustive FLAC setting.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per i file FLAC vengono provate tutte le dimensioni di blocco e tutti i predittori invece di partire da stime. I file risultano leggermente più piccoli, ma la codifica richiede molto più tempo."
           }
         }
       }
@@ -916,6 +949,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "restituisci solo le copie compresse"
+          }
+        }
+      }
+    },
+    "Optimize JPEG scan type" : {
+      "comment" : "Settings toggle: let each JPEG switch between baseline and progressive, whichever is smaller.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ottimizza il tipo di scansione JPEG"
           }
         }
       }

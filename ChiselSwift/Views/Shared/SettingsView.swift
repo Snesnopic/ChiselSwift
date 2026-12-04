@@ -8,6 +8,8 @@ struct SettingsView: View {
     @AppStorage("preserveMetadata") private var preserveMetadata: Bool = true
     @AppStorage("verifyChecksums") private var verifyChecksums: Bool = false
     @AppStorage("breakSignatures") private var breakSignatures: Bool = false
+    @AppStorage("progressiveJpeg") private var progressiveJpeg: Bool = true
+    @AppStorage("exhaustiveFlac") private var exhaustiveFlac: Bool = false
     @AppStorage("threads") private var threads: Int = max(1, ProcessInfo.processInfo.activeProcessorCount / 2)
     @AppStorage("hideUnsupported") private var hideUnsupported: Bool = true
     @AppStorage("recursiveFolderImport") private var recursiveFolderImport: Bool = true
@@ -140,6 +142,18 @@ private func selectFolder() {
                         Toggle("Optimize signed files", isOn: $breakSignatures)
                     } footer: {
                         Text("Digitally signed files (signed PDFs and Office documents, app packages, signed executables, photos with content credentials) are skipped by default. Optimizing them invalidates their signature.")
+                    }
+
+                    Section {
+                        Toggle("Optimize JPEG scan type", isOn: $progressiveJpeg)
+                    } footer: {
+                        Text("Each JPEG is saved as baseline or progressive, whichever is smaller. Turn this off to keep each JPEG's scan type, for software that only reads one of the two.")
+                    }
+
+                    Section {
+                        Toggle("Exhaustive FLAC search", isOn: $exhaustiveFlac)
+                    } footer: {
+                        Text("FLAC files try every block size and predictor instead of working from estimates. They come out slightly smaller, but encoding takes many times longer.")
                     }
 
                     Section {

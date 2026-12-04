@@ -60,6 +60,10 @@ final class ChiselViewModel {
     @AppStorage("verifyChecksums") private var verifyChecksums: Bool = false
     @ObservationIgnored
     @AppStorage("breakSignatures") private var breakSignatures: Bool = false
+    @ObservationIgnored
+    @AppStorage("progressiveJpeg") private var progressiveJpeg: Bool = true
+    @ObservationIgnored
+    @AppStorage("exhaustiveFlac") private var exhaustiveFlac: Bool = false
     var sessionAuthorizedFolders: Set<URL> = []
 
     func saveBookmark(for url: URL) {
@@ -232,6 +236,8 @@ final class ChiselViewModel {
             preserveMetadata: preserveMetadata,
             verifyChecksums: verifyChecksums,
             breakSignatures: breakSignatures,
+            progressiveJpeg: progressiveJpeg,
+            exhaustiveFlac: exhaustiveFlac,
             dryRun: dryRun,
             threads: UInt32(threads)
         )

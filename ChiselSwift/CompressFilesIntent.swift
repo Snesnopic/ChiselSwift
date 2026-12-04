@@ -68,6 +68,8 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
         let preserveMetadata = defaults.object(forKey: "preserveMetadata") as? Bool ?? true
         let verifyChecksums = defaults.bool(forKey: "verifyChecksums")
         let breakSignatures = defaults.bool(forKey: "breakSignatures")
+        let progressiveJpeg = defaults.object(forKey: "progressiveJpeg") as? Bool ?? true
+        let exhaustiveFlac = defaults.bool(forKey: "exhaustiveFlac")
 
         // 2. setup isolated swiftdata context
         let container = try ModelContainer(for: CompressionStat.self)
@@ -81,6 +83,8 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
             preserveMetadata: preserveMetadata,
             verifyChecksums: verifyChecksums,
             breakSignatures: breakSignatures,
+            progressiveJpeg: progressiveJpeg,
+            exhaustiveFlac: exhaustiveFlac,
             threads: threads,
             outputDirectory: nil
         )
