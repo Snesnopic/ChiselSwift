@@ -132,7 +132,14 @@ final class ChiselViewModel {
                 }
                 let chisel = Chisel()
                 // copy children while the parent's security scope is still active
-                for fileURL in filesToProcess {
+                for listedURL in filesToProcess {
+                    // a copied symlink still points at the user's file, and chisel writes through symlinks: queue the file it points to
+                    let isSymlink = (try? listedURL.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true
+                    let fileURL = isSymlink ? listedURL.resolvingSymlinksInPath() : listedURL
+                    guard (try? fileURL.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else {
+                        print("SKIPPED NOT A REGULAR FILE: \(listedURL.lastPathComponent)")
+                        continue
+                    }
                     let bool = await chisel.isCompatible(file: fileURL)
                     guard bool else {
                         if !unsupportedURLs.contains(fileURL) {
