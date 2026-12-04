@@ -71,6 +71,14 @@ struct FileItem: Identifiable, Equatable {
         }
 }
 
+extension URL {
+    // a symlink copied as is still points at the user's file, and chisel writes through symlinks
+    nonisolated var followingSymlink: URL {
+        let isSymlink = (try? resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true
+        return isSymlink ? resolvingSymlinksInPath() : self
+    }
+}
+
 /// A high-level categorization of file formats used for UI representation.
 enum FileCategory {
     case image

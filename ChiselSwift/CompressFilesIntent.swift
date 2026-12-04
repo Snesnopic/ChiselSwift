@@ -102,7 +102,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
                 if let originalURL = intentFile.fileURL {
                     let accessing = originalURL.startAccessingSecurityScopedResource()
                     defer { if accessing { originalURL.stopAccessingSecurityScopedResource() } }
-                    try FileManager.default.copyItem(at: originalURL, to: destURL)
+                    try FileManager.default.copyItem(at: originalURL.followingSymlink, to: destURL)
                 } else {
                     // shortcuts can hand over files that only exist as data
                     try intentFile.data.write(to: destURL)
@@ -183,7 +183,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
                 continue
             }
             // files that only came as data have no original to save next to
-            guard let outputMode, let original = job.input.fileURL else {
+            guard let outputMode, let original = job.input.fileURL?.followingSymlink else {
                 outputFiles.append(IntentFile(fileURL: workingCopy))
                 continue
             }
