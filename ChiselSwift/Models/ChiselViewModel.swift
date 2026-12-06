@@ -64,6 +64,8 @@ final class ChiselViewModel {
     @AppStorage("progressiveJpeg") private var progressiveJpeg: Bool = true
     @ObservationIgnored
     @AppStorage("exhaustiveFlac") private var exhaustiveFlac: Bool = false
+    @ObservationIgnored
+    @AppStorage("copyUnchanged") private var copyUnchanged: Bool = false
     var sessionAuthorizedFolders: Set<URL> = []
 
     func saveBookmark(for url: URL) {
@@ -242,6 +244,8 @@ final class ChiselViewModel {
 
         var pendingStats: [CompressionStat] = []
         var startTimes: [String: CFAbsoluteTime] = [:]
+        var improvedPaths: Set<String> = []
+        var junkPaths: Set<String> = []
 #if os(macOS)
         MenuBarProgressManager.shared.show()
 #endif
@@ -317,6 +321,7 @@ final class ChiselViewModel {
                         return
                     }
 
+                    if isGain { improvedPaths.insert(path) }
                     var finalMsg = isGain ? "SUCCESSFULLY COMPRESSED: \(targetName) (saved \(formatBytes(Int64(sizeBefore - sizeAfter))))" : "NO GAIN: \(targetName)"
 
                     var finalizationFailed = false
@@ -405,6 +410,7 @@ final class ChiselViewModel {
                     shouldHideChild = hideUnsupported
                     computedStatus = .skipped
                 }
+                if reason == .junk { junkPaths.insert(path) }
                 let skipNote: String? = switch reason {
                 case .readOnly:
                     String(localized: "Read-only", comment: "File inspector value: the file was skipped because it can't be written.")
@@ -466,9 +472,15 @@ final class ChiselViewModel {
         }
 
         // stream has finished. check if it was due to a user stop.
+        let wasStopped = isStopping
         if isStopping {
             markRemainingAsStopped()
             isStopping = false
+        }
+
+        // as chisel does with its own output folder: nothing is copied after a stop, nor junk
+        if outputMode == .outputFolder && copyUnchanged && !dryRun && !wasStopped {
+            placeUnchanged(batch: Set(pendingItems.map(\.id)), excluding: improvedPaths.union(junkPaths))
         }
 
         for stat in pendingStats {
@@ -484,6 +496,28 @@ final class ChiselViewModel {
 #endif
     }
     // swiftlint:enable cyclomatic_complexity function_parameter_count
+
+    // the batch's files chisel left as they were join the results in the output folder, as they came
+    private func placeUnchanged(batch: Set<UUID>, excluding excluded: Set<String>) {
+        let outputFolder = getOutputFolderURL()
+        for index in items.indices where batch.contains(items[index].id) && !excluded.contains(items[index].tempURL.path) {
+            switch items[index].status {
+            case .noGain, .skipped, .error:
+                break
+            default:
+                continue
+            }
+            let msg: String
+            do {
+                let placed = try OutputMode.outputFolder.place(items[index].tempURL, for: items[index].url, outputFolder: outputFolder)
+                msg = "COPIED UNCHANGED TO \(placed.path)"
+            } catch {
+                msg = "CAN'T COPY UNCHANGED: \(error.localizedDescription)"
+            }
+            items[index].logs.append(msg)
+            logs.append("\(items[index].url.lastPathComponent): \(msg)")
+        }
+    }
 
     func stopProcessing() {
         guard isProcessing, !isStopping else { return }

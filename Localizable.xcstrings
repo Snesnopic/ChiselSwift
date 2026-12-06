@@ -466,6 +466,17 @@
         }
       }
     },
+    "Copy files that didn't shrink to the output folder" : {
+      "comment" : "Settings toggle, shown with the custom output folder: also copy the files Chisel couldn't make smaller there.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia nella cartella di destinazione i file che non si sono ridotti"
+          }
+        }
+      }
+    },
     "Copyright © 2026 Snesnopic" : {
       "comment" : "Copyright notice in the About screen.",
       "localizations" : {

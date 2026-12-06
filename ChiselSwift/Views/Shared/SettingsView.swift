@@ -15,6 +15,7 @@ struct SettingsView: View {
     @AppStorage("recursiveFolderImport") private var recursiveFolderImport: Bool = true
     @AppStorage("outputMode") private var outputMode: OutputMode = .keepOriginal
     @AppStorage("outputFolderBookmark") private var outputFolderBookmark: Data?
+    @AppStorage("copyUnchanged") private var copyUnchanged: Bool = false
 
     @State private var isFolderPickerPresented = false
 
@@ -118,6 +119,7 @@ private func selectFolder() {
                                         print(path)
                                     }
                             }
+                            Toggle("Copy files that didn't shrink to the output folder", isOn: $copyUnchanged)
                         }
 
                     } header: {

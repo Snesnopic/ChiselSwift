@@ -70,6 +70,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
         let breakSignatures = defaults.bool(forKey: "breakSignatures")
         let progressiveJpeg = defaults.object(forKey: "progressiveJpeg") as? Bool ?? true
         let exhaustiveFlac = defaults.bool(forKey: "exhaustiveFlac")
+        let copyUnchanged = defaults.bool(forKey: "copyUnchanged")
 
         // 2. setup isolated swiftdata context
         let container = try ModelContainer(for: CompressionStat.self)
@@ -122,6 +123,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
         var settled: Set<String> = []
         var analysisFinished = false
         var improved: Set<String> = []
+        var junk: Set<String> = []
 
         func reportProgress() {
             progress.localizedAdditionalDescription = String(localized: "\(analyzed.count - settled.count) files left")
@@ -161,7 +163,8 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
                     )
                     context.insert(stat)
                 }
-            case .skipped(let path, _, _, _, let isContainer) where !isContainer:
+            case .skipped(let path, let reason, _, _, let isContainer) where !isContainer:
+                if reason == .junk { junk.insert(path) }
                 settle(path)
             case .error(let path, _, _, let isContainer) where !isContainer:
                 settle(path)
@@ -174,17 +177,25 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
         try context.save()
 
         // every input comes out, in order, so the shortcut can go on with all of them: files chisel skipped,
-        // couldn't improve or failed on as they came, the others where the save mode put them
+        // couldn't improve or failed on as they came (or copied to the output folder, if the app says so),
+        // the others where the save mode put them
         var outputFiles: [IntentFile] = []
         var failures: [String] = []
         for job in jobs {
-            guard let workingCopy = job.workingCopy, improved.contains(workingCopy.path) else {
+            guard let workingCopy = job.workingCopy else {
                 outputFiles.append(job.input)
                 continue
             }
+            let isImproved = improved.contains(workingCopy.path)
+            let copiesUnchanged = copyUnchanged && outputMode == .outputFolder && !junk.contains(workingCopy.path)
+            guard isImproved || copiesUnchanged else {
+                outputFiles.append(job.input)
+                continue
+            }
+            let unsaved = isImproved ? IntentFile(fileURL: workingCopy) : job.input
             // files that only came as data have no original to save next to
             guard let outputMode, let original = job.input.fileURL?.followingSymlink else {
-                outputFiles.append(IntentFile(fileURL: workingCopy))
+                outputFiles.append(unsaved)
                 continue
             }
             do {
@@ -192,7 +203,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
                 outputFiles.append(IntentFile(fileURL: saved))
             } catch {
                 failures.append("\(original.lastPathComponent): \(error.localizedDescription)")
-                outputFiles.append(IntentFile(fileURL: workingCopy))
+                outputFiles.append(unsaved)
             }
         }
         if !failures.isEmpty {
