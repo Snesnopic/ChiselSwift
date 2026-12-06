@@ -64,7 +64,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
         }
         let iterations = UInt32(defaults.integer(forKey: "iterations") == 0 ? 15 : defaults.integer(forKey: "iterations"))
         let iterationsLarge = UInt32(defaults.integer(forKey: "iterationsLarge") == 0 ? 5 : defaults.integer(forKey: "iterationsLarge"))
-        let threads = UInt32(defaults.integer(forKey: "threads") == 0 ? 4 : defaults.integer(forKey: "threads"))
+        let threads = UInt32(defaults.integer(forKey: "threads") == 0 ? max(1, ProcessInfo.processInfo.activeProcessorCount / 2) : defaults.integer(forKey: "threads"))
         let preserveMetadata = defaults.object(forKey: "preserveMetadata") as? Bool ?? true
         let verifyChecksums = defaults.bool(forKey: "verifyChecksums")
         let breakSignatures = defaults.bool(forKey: "breakSignatures")

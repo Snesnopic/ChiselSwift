@@ -20,7 +20,7 @@ struct CompressView: View {
 
     @AppStorage("iterations") private var iterations: Int = 15
     @AppStorage("iterationsLarge") private var iterationsLarge: Int = 5
-    @AppStorage("threads") private var threads: Int = 4
+    @AppStorage("threads") private var threads: Int = max(1, ProcessInfo.processInfo.activeProcessorCount / 2)
     @AppStorage("hideUnsupported") private var hideUnsupported: Bool = true
     @AppStorage("recursiveFolderImport") private var recursiveFolderImport: Bool = true
     @AppStorage("outputMode") private var outputMode: OutputMode = .keepOriginal
