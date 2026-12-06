@@ -260,6 +260,17 @@
         }
       }
     },
+    "Can't start compressing" : {
+      "comment" : "Alert title when a run can't start, e.g. because of the output folder.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile avviare la compressione"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "comment" : "Standard button label to cancel the current operation.",
       "localizations" : {
@@ -942,6 +953,17 @@
         }
       }
     },
+    "OK" : {
+      "comment" : "Button that closes an alert.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
     "On My iPhone" : {
       "comment" : "Location identifier for local iOS storage.",
       "localizations" : {
@@ -1472,6 +1494,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tocca per l'anteprima"
+          }
+        }
+      }
+    },
+    "The output folder is the folder the files come from. Choose a different one." : {
+      "comment" : "Error when a run can't start: results would land among the files being compressed.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cartella di destinazione è quella da cui arrivano i file. Scegline un'altra."
+          }
+        }
+      }
+    },
+    "The output folder isn't available. Choose a different one." : {
+      "comment" : "Error when a run can't start: the output folder is missing and can't be created.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cartella di destinazione non è disponibile. Scegline un'altra."
           }
         }
       }

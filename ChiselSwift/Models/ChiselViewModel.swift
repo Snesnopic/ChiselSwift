@@ -67,6 +67,10 @@ final class ChiselViewModel {
     @ObservationIgnored
     @AppStorage("copyUnchanged") private var copyUnchanged: Bool = false
     var sessionAuthorizedFolders: Set<URL> = []
+    // why the last run couldn't start, for the views to show
+    var startError: String?
+    @ObservationIgnored
+    private var runLayoutBase: URL?
 
     func saveBookmark(for url: URL) {
             do {
@@ -128,6 +132,7 @@ final class ChiselViewModel {
 
                 var filesToProcess: [URL] = []
                 var isDir: ObjCBool = false
+                let importFolder = OutputMode.layoutFolder(forAdded: rootURL)
 
                 if FileManager.default.fileExists(atPath: rootURL.path, isDirectory: &isDir), isDir.boolValue {
                     // it's a directory, extract children
@@ -164,6 +169,7 @@ final class ChiselViewModel {
 
                 do {
                     try FileManager.default.createDirectory(at: destinationURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+                    let stamp = FileStamp(of: fileURL)
                     try FileManager.default.copyItem(at: fileURL, to: destinationURL)
 
                     let attr = try FileManager.default.attributesOfItem(atPath: destinationURL.path)
@@ -174,7 +180,10 @@ final class ChiselViewModel {
                         tempURL: destinationURL,
                         status: .pending,
                         size: size,
-                        originalExtension: destinationURL.pathExtension.lowercased()
+                        originalExtension: destinationURL.pathExtension.lowercased(),
+                        listedURL: listedURL,
+                        importFolder: importFolder,
+                        stamp: stamp
                     )
 
                     items.append(item)
@@ -223,7 +232,33 @@ final class ChiselViewModel {
         let pendingItems = items.filter { $0.status == .pending }
         guard !pendingItems.isEmpty else { return }
 
-        let urlsToProcess = pendingItems.map { $0.tempURL }
+        runLayoutBase = nil
+        if outputMode == .outputFolder && !dryRun {
+            let base = OutputMode.layoutBase(pendingItems.map { $0.importFolder ?? $0.url.deletingLastPathComponent() })
+            guard let outputFolder = getOutputFolderURL() else {
+                startError = String(localized: OutputMode.OutputFolderProblem.unavailable.localizedStringResource)
+                return
+            }
+            if let problem = OutputMode.problem(with: outputFolder, base: base) {
+                startError = String(localized: problem.localizedStringResource)
+                return
+            }
+            runLayoutBase = base
+        }
+
+        // the originals the mode can't write where it needs to are left as they are; the rest get a working copy chisel can write
+        var runnable: [FileItem] = []
+        for item in pendingItems {
+            if !dryRun && outputMode.leavesAsReadOnly(item.url) {
+                skipAsReadOnly(item.id)
+            } else {
+                OutputMode.makeOwnerWritable(item.tempURL)
+                runnable.append(item)
+            }
+        }
+        guard !runnable.isEmpty else { return }
+
+        let urlsToProcess = runnable.map { $0.tempURL }
         isProcessing = true
         print("STARTING BATCH PROCESSING WITH \(iterations) ITERATIONS, \(threads) THREADS")
 
@@ -325,11 +360,15 @@ final class ChiselViewModel {
                     var finalMsg = isGain ? "SUCCESSFULLY COMPRESSED: \(targetName) (saved \(formatBytes(Int64(sizeBefore - sizeAfter))))" : "NO GAIN: \(targetName)"
 
                     var finalizationFailed = false
+                    var changedDuringRun = false
 
                     if isGain && !dryRun {
                         do {
                             let itemToFinalize = isRoot ? parent : (child ?? parent)
                             try self.finalizeFile(item: itemToFinalize, mode: outputMode)
+                        } catch OutputMode.PlacementError.changedDuringRun {
+                            changedDuringRun = true
+                            finalMsg = "CHANGED DURING THE RUN, LEFT AS IS: \(targetName)"
                         } catch {
                             finalizationFailed = true
                             finalMsg = "ERROR SAVING \(targetName): \(error.localizedDescription)"
@@ -339,13 +378,18 @@ final class ChiselViewModel {
                     }
 
                     if isRoot {
-                        parent.sizeAfter = Int64(sizeAfter)
-                        parent.status = finalizationFailed ? .error("Save failed") : (isGain ? (dryRun ? .simulated : .completed(parent.url)) : .noGain)
+                        if changedDuringRun {
+                            parent.status = .skipped
+                            parent.skipNote = FileItem.changedDuringRunNote
+                        } else {
+                            parent.sizeAfter = Int64(sizeAfter)
+                            parent.status = finalizationFailed ? .error("Save failed") : (isGain ? (dryRun ? .simulated : .completed(parent.url)) : .noGain)
+                        }
                         parent.logs.append(finalMsg)
                         logs.append(finalMsg)
                         Self.settleContents(of: &parent)
 
-                        if isGain && !finalizationFailed && !dryRun {
+                        if isGain && !finalizationFailed && !changedDuringRun && !dryRun {
                             let duration = CFAbsoluteTimeGetCurrent() - (startTimes[path] ?? CFAbsoluteTimeGetCurrent())
                             let stat = CompressionStat(
                                 fileExtension: parent.originalExtension,
@@ -413,9 +457,9 @@ final class ChiselViewModel {
                 if reason == .junk { junkPaths.insert(path) }
                 let skipNote: String? = switch reason {
                 case .readOnly:
-                    String(localized: "Read-only", comment: "File inspector value: the file was skipped because it can't be written.")
+                    FileItem.readOnlyNote
                 case .changedDuringRun:
-                    String(localized: "Changed during the run", comment: "File inspector value: the file was skipped because something else changed it while Chisel was working on it.")
+                    FileItem.changedDuringRunNote
                 default:
                     nil
                 }
@@ -480,7 +524,7 @@ final class ChiselViewModel {
 
         // as chisel does with its own output folder: nothing is copied after a stop, nor junk
         if outputMode == .outputFolder && copyUnchanged && !dryRun && !wasStopped {
-            placeUnchanged(batch: Set(pendingItems.map(\.id)), excluding: improvedPaths.union(junkPaths))
+            placeUnchanged(batch: Set(runnable.map(\.id)), excluding: improvedPaths.union(junkPaths))
         }
 
         for stat in pendingStats {
@@ -497,6 +541,15 @@ final class ChiselViewModel {
     }
     // swiftlint:enable cyclomatic_complexity function_parameter_count
 
+    private func skipAsReadOnly(_ id: UUID) {
+        guard let index = items.firstIndex(where: { $0.id == id }) else { return }
+        let msg = "SKIPPED [\(items[index].url.lastPathComponent)]: Read-only"
+        items[index].status = .skipped
+        items[index].skipNote = FileItem.readOnlyNote
+        items[index].logs.append(msg)
+        logs.append(msg)
+    }
+
     // the batch's files chisel left as they were join the results in the output folder, as they came
     private func placeUnchanged(batch: Set<UUID>, excluding excluded: Set<String>) {
         let outputFolder = getOutputFolderURL()
@@ -507,9 +560,15 @@ final class ChiselViewModel {
             default:
                 continue
             }
+            let item = items[index]
             let msg: String
             do {
-                let placed = try OutputMode.outputFolder.place(items[index].tempURL, for: items[index].url, outputFolder: outputFolder)
+                // chisel_app copies the file as it is when the run ends
+                if FileStamp(of: item.url) != item.stamp {
+                    try FileManager.default.removeItem(at: item.tempURL)
+                    try FileManager.default.copyItem(at: item.url, to: item.tempURL)
+                }
+                let placed = try OutputMode.outputFolder.place(item.tempURL, for: item.url, outputFolder: outputFolder, layoutPath: layoutPath(for: item))
                 msg = "COPIED UNCHANGED TO \(placed.path)"
             } catch {
                 msg = "CAN'T COPY UNCHANGED: \(error.localizedDescription)"
@@ -791,7 +850,17 @@ final class ChiselViewModel {
         // ignore items that are only temporary (extracted children)
         // the parent container will handle the finalization
         guard item.url.path != item.tempURL.path else { return }
-        _ = try mode.place(item.tempURL, for: item.url, outputFolder: mode == .outputFolder ? getOutputFolderURL() : nil)
+        // chisel only guards the working copy, so a change to the original since it was copied is checked here
+        guard let stamp = item.stamp, FileStamp(of: item.url) == stamp else { throw OutputMode.PlacementError.changedDuringRun }
+        if mode == .outputFolder {
+            _ = try mode.place(item.tempURL, for: item.url, outputFolder: getOutputFolderURL(), layoutPath: layoutPath(for: item))
+        } else {
+            _ = try mode.place(item.tempURL, for: item.url, outputFolder: nil)
+        }
+    }
+
+    private func layoutPath(for item: FileItem) -> String {
+        OutputMode.layoutPath(of: item.listedURL ?? item.url, base: runLayoutBase)
     }
     func findItem(with id: UUID, in searchItems: [FileItem]? = nil) -> FileItem? {
         let source = searchItems ?? items

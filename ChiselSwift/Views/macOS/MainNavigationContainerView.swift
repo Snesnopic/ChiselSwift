@@ -180,6 +180,11 @@ struct MainNavigationContainerView: View {
                 return true
             }
         })
+        .alert("Can't start compressing", isPresented: Binding(get: { viewModel.startError != nil }, set: { if !$0 { viewModel.startError = nil } })) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(viewModel.startError ?? "")
+        }
         .alert("Permission required", isPresented: $showPermissionAlert) {
             Button("Cancel", role: .cancel) { }
             Button("Select folder") {

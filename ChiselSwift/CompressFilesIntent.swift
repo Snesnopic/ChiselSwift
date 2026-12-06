@@ -62,6 +62,12 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
                 guard destinationFolder != nil else { throw CompressFilesIntentError.noOutputFolder }
             }
         }
+        // like the app: results keep their layout below the folder, which can't be the one the files come from
+        var layoutBase: URL?
+        if outputMode == .outputFolder, let destinationFolder {
+            layoutBase = OutputMode.layoutBase(files.compactMap(\.fileURL).map(OutputMode.layoutFolder(forAdded:)))
+            if let problem = OutputMode.problem(with: destinationFolder, base: layoutBase) { throw problem }
+        }
         let iterations = UInt32(defaults.integer(forKey: "iterations") == 0 ? 15 : defaults.integer(forKey: "iterations"))
         let iterationsLarge = UInt32(defaults.integer(forKey: "iterationsLarge") == 0 ? 5 : defaults.integer(forKey: "iterationsLarge"))
         let threads = UInt32(defaults.integer(forKey: "threads") == 0 ? max(1, ProcessInfo.processInfo.activeProcessorCount / 2) : defaults.integer(forKey: "threads"))
@@ -92,26 +98,37 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
 
         // 4. safely copy shortcut files to temp directory; a file without a working copy is passed through as it came
         let tempDirectory = FileManager.default.temporaryDirectory
-        var jobs: [(input: IntentFile, workingCopy: URL?)] = []
+        var jobs: [(input: IntentFile, workingCopy: URL?, stamp: FileStamp?)] = []
 
         for intentFile in files {
             // Use a unique UUID folder to prevent name collisions if multiple files have the same name
             let uniqueFolder = tempDirectory.appendingPathComponent(UUID().uuidString)
             let destURL = uniqueFolder.appendingPathComponent(intentFile.fileURL?.lastPathComponent ?? intentFile.filename)
             do {
-                try FileManager.default.createDirectory(at: uniqueFolder, withIntermediateDirectories: true)
+                var stamp: FileStamp?
                 if let originalURL = intentFile.fileURL {
                     let accessing = originalURL.startAccessingSecurityScopedResource()
                     defer { if accessing { originalURL.stopAccessingSecurityScopedResource() } }
-                    try FileManager.default.copyItem(at: originalURL.followingSymlink, to: destURL)
+                    let original = originalURL.followingSymlink
+                    // what the save mode can't write where it needs to is passed through as it came
+                    if let outputMode, outputMode.leavesAsReadOnly(original) {
+                        print("INTENT: READ-ONLY, LEFT AS IS: \(original.lastPathComponent)")
+                        jobs.append((intentFile, nil, nil))
+                        continue
+                    }
+                    try FileManager.default.createDirectory(at: uniqueFolder, withIntermediateDirectories: true)
+                    stamp = FileStamp(of: original)
+                    try FileManager.default.copyItem(at: original, to: destURL)
+                    OutputMode.makeOwnerWritable(destURL)
                 } else {
                     // shortcuts can hand over files that only exist as data
+                    try FileManager.default.createDirectory(at: uniqueFolder, withIntermediateDirectories: true)
                     try intentFile.data.write(to: destURL)
                 }
-                jobs.append((intentFile, destURL))
+                jobs.append((intentFile, destURL, stamp))
             } catch {
                 print("INTENT: CAN'T PREPARE \(intentFile.filename): \(error)")
-                jobs.append((intentFile, nil))
+                jobs.append((intentFile, nil, nil))
             }
         }
         let workingUrls = jobs.compactMap(\.workingCopy)
@@ -194,12 +211,26 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
             }
             let unsaved = isImproved ? IntentFile(fileURL: workingCopy) : job.input
             // files that only came as data have no original to save next to
-            guard let outputMode, let original = job.input.fileURL?.followingSymlink else {
+            guard let outputMode, let listed = job.input.fileURL else {
                 outputFiles.append(unsaved)
                 continue
             }
+            let original = listed.followingSymlink
+            let accessing = listed.startAccessingSecurityScopedResource()
+            defer { if accessing { listed.stopAccessingSecurityScopedResource() } }
             do {
-                let saved = try outputMode.place(workingCopy, for: original, outputFolder: destinationFolder)
+                if FileStamp(of: original) != job.stamp {
+                    // as in the app: a result would lose the change, a copy takes the file as it is now
+                    guard !isImproved else {
+                        print("INTENT: CHANGED DURING THE RUN, LEFT AS IS: \(original.lastPathComponent)")
+                        outputFiles.append(job.input)
+                        continue
+                    }
+                    try FileManager.default.removeItem(at: workingCopy)
+                    try FileManager.default.copyItem(at: original, to: workingCopy)
+                }
+                let layoutPath = outputMode == .outputFolder ? OutputMode.layoutPath(of: listed, base: layoutBase) : nil
+                let saved = try outputMode.place(workingCopy, for: original, outputFolder: destinationFolder, layoutPath: layoutPath)
                 outputFiles.append(IntentFile(fileURL: saved))
             } catch {
                 failures.append("\(original.lastPathComponent): \(error.localizedDescription)")

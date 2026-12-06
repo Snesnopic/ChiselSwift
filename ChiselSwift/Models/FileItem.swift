@@ -33,6 +33,19 @@ struct FileItem: Identifiable, Equatable {
     // localized reason chisel left it as it was, when the user can do something about it
     var skipNote: String?
 
+    // for queued files: where it was found (a symlink's own path) and the folder it was added with,
+    // which lay out the output folder, and the original as it was when its working copy was made
+    var listedURL: URL?
+    var importFolder: URL?
+    var stamp: FileStamp?
+
+    static var readOnlyNote: String {
+        String(localized: "Read-only", comment: "File inspector value: the file was skipped because it can't be written.")
+    }
+    static var changedDuringRunNote: String {
+        String(localized: "Changed during the run", comment: "File inspector value: the file was skipped because something else changed it while Chisel was working on it.")
+    }
+
     var savingPercentage: Double? {
             guard let sizeAfter = sizeAfter, size > 0 else { return nil }
             let gain = Double(size - sizeAfter)
@@ -69,6 +82,19 @@ struct FileItem: Identifiable, Equatable {
             }
             return nil
         }
+}
+
+// size and modification date, to tell whether something changed a file since its working copy was made
+nonisolated struct FileStamp: Equatable {
+    let size: Int64
+    let modified: Date
+
+    init?(of url: URL) {
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let size = attributes[.size] as? Int64, let modified = attributes[.modificationDate] as? Date else { return nil }
+        self.size = size
+        self.modified = modified
+    }
 }
 
 extension URL {
