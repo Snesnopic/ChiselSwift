@@ -145,9 +145,9 @@ private func selectFolder() {
                     }
 
                     Section {
-                        Toggle("Optimize JPEG scan type", isOn: $progressiveJpeg)
+                        Toggle("Keep each JPEG baseline or progressive as it is", isOn: Binding(get: { !progressiveJpeg }, set: { progressiveJpeg = !$0 }))
                     } footer: {
-                        Text("Each JPEG is saved as baseline or progressive, whichever is smaller. Turn this off to keep each JPEG's scan type, for software that only reads one of the two.")
+                        Text("Otherwise each JPEG becomes baseline or progressive, whichever is smaller. The image itself never changes.")
                     }
 
                     Section {

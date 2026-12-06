@@ -576,17 +576,6 @@
         }
       }
     },
-    "Each JPEG is saved as baseline or progressive, whichever is smaller. Turn this off to keep each JPEG's scan type, for software that only reads one of the two." : {
-      "comment" : "Footer of the JPEG scan type setting.",
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ogni JPEG viene salvato come baseline o progressivo, scegliendo il più piccolo. Disattiva per mantenere il tipo di scansione di ogni JPEG, per i programmi che ne leggono solo uno dei due."
-          }
-        }
-      }
-    },
     "Exhaustive FLAC search" : {
       "comment" : "Settings toggle: FLAC tries every block size and predictor exactly, far slower.",
       "localizations" : {
@@ -828,6 +817,17 @@
         }
       }
     },
+    "Keep each JPEG baseline or progressive as it is" : {
+      "comment" : "Settings toggle: stop JPEGs from switching between baseline and progressive.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantieni ogni JPEG baseline o progressivo così com'è"
+          }
+        }
+      }
+    },
     "Keeps EXIF, XMP, color profiles, and timestamps. Disabling this yields slightly better compression but strips most non-essential data." : {
       "comment" : "Detailed explanation of the 'Preserve metadata' setting.",
       "localizations" : {
@@ -953,17 +953,6 @@
         }
       }
     },
-    "Optimize JPEG scan type" : {
-      "comment" : "Settings toggle: let each JPEG switch between baseline and progressive, whichever is smaller.",
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ottimizza il tipo di scansione JPEG"
-          }
-        }
-      }
-    },
     "Optimize signed files" : {
       "comment" : "Settings toggle to optimize digitally signed files too, invalidating their signatures.",
       "localizations" : {
@@ -982,6 +971,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dimensione originale"
+          }
+        }
+      }
+    },
+    "Otherwise each JPEG becomes baseline or progressive, whichever is smaller. The image itself never changes." : {
+      "comment" : "Footer of the setting that keeps each JPEG's scan type.",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altrimenti ogni JPEG diventa baseline o progressivo, scegliendo il più piccolo. L'immagine in sé non cambia mai."
           }
         }
       }
