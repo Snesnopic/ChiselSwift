@@ -127,7 +127,7 @@ extension FileCategory {
             switch cleanExt {
 
             // MARK: - Images
-            case "jpg", "jpeg", "jpe", "jif", "jfif", "jfi", "thm", "png", "apng", "gif", "webp", "jxl", "tif", "tiff", "tga", "targa", "icb", "vda", "vst", "bmp", "dib", "ico", "cur", "icns", "gft", "pnm", "ppm", "pgm", "pbm", "jp2", "j2k", "j2c", "mng", "jng", "pcx", "dcx", "pcc", "ora", "svg", "psd", "psb":
+            case "jpg", "jpeg", "jpe", "jif", "jfif", "jfi", "thm", "png", "apng", "gif", "webp", "jxl", "tif", "tiff", "tga", "targa", "icb", "vda", "vst", "bmp", "dib", "ico", "cur", "icns", "gft", "pnm", "ppm", "pgm", "pbm", "jp2", "j2k", "j2c", "mng", "jng", "pcx", "dcx", "pcc", "ora", "kra", "svg", "psd", "psb":
                 return .image
 
             // MARK: - Audio
@@ -139,7 +139,7 @@ extension FileCategory {
                 return .video
 
             // MARK: - Documents
-            case "pdf", "xml", "xhtml", "kml", "gpx", "dae", "rss", "atom", "xmp", "xsl", "xslt", "json", "docx", "docm", "dotm", "dotx", "xlsx", "xlsm", "xltm", "xltx", "pptx", "pptm", "potm", "potx", "ppsm", "ppsx", "doc", "xls", "ppt", "msi", "msp", "mst", "pub", "vsd", "vss", "adp", "mdb", "mdt", "mpd", "mpp", "mpt", "rvt", "sldasm", "slddrw", "sldprt", "snt", "spl", "dot", "xlt", "pps", "chm", "fla", "one", "ost", "rfa", "rte", "wps", "odt", "ods", "odp", "odg", "odf", "odb", "epub", "fb2", "cbz", "cbt", "vcf", "xps", "oxps", "exe", "dll", "ocx", "scr", "cpl", "sys", "drv", "bpl", "icl", "rll", "vbx", "dwfx", "3mf", "kmz", "xlam", "lua", "luac", "stl", "eml", "emlx", "msg", "mht", "mhtml", "mbx", "html", "htm", "css", "md", "markdown", "vcard", "xlsb", "ppam", "sldm", "thmx", "vsdx", "vsdm", "vssx", "vssm", "vstx", "vstm":
+            case "pdf", "xml", "xhtml", "kml", "gpx", "dae", "rss", "atom", "xmp", "xsl", "xslt", "json", "docx", "docm", "dotm", "dotx", "xlsx", "xlsm", "xltm", "xltx", "pptx", "pptm", "potm", "potx", "ppsm", "ppsx", "doc", "xls", "ppt", "msi", "msp", "mst", "pub", "vsd", "vss", "adp", "mdb", "mdt", "mpd", "mpp", "mpt", "rvt", "sldasm", "slddrw", "sldprt", "snt", "spl", "dot", "xlt", "pps", "chm", "fla", "one", "ost", "rfa", "rte", "wps", "odt", "ods", "odp", "odg", "odf", "odb", "epub", "fb2", "cbz", "cbt", "vcf", "xps", "oxps", "exe", "dll", "ocx", "scr", "cpl", "sys", "drv", "bpl", "icl", "rll", "vbx", "dwfx", "3mf", "kmz", "xlam", "lua", "luac", "stl", "eml", "emlx", "msg", "mht", "mhtml", "mbx", "html", "htm", "css", "md", "markdown", "vcard", "xlsb", "ppam", "sldm", "thmx", "vsdx", "vsdm", "vssx", "vssm", "vstx", "vstm", "ggb":
                 return .document
 
             // MARK: - Archives
