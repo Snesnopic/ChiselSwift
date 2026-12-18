@@ -225,8 +225,8 @@ final class ChiselViewModel {
         return files
     }
 
-    // swiftlint:disable cyclomatic_complexity function_parameter_count
     // coordinates the chiselkit engine
+    // swiftlint:disable:next cyclomatic_complexity
     func startProcessing(iterations: Int, iterationsLarge: Int, threads: Int, hideUnsupported: Bool, outputMode: OutputMode, dryRun: Bool = false, context: ModelContext) async {
         guard !items.isEmpty else { return }
 
@@ -541,7 +541,6 @@ final class ChiselViewModel {
         MenuBarProgressManager.shared.hide()
 #endif
     }
-    // swiftlint:enable cyclomatic_complexity function_parameter_count
 
     private func skipAsReadOnly(_ id: UUID) {
         guard let index = items.firstIndex(where: { $0.id == id }) else { return }

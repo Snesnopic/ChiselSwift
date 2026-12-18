@@ -37,10 +37,4 @@ final class CompressionStat {
     @Transient var savedBytes: Int64 {
         originalSize - compressedSize
     }
-
-    /// The percentage of space saved, from 0 to 100.
-    @Transient var savedPercentage: Double {
-        guard originalSize > 0 else { return 0 }
-        return (Double(savedBytes) / Double(originalSize)) * 100
-    }
 }

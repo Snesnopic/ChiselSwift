@@ -1,6 +1,5 @@
 import SwiftUI
 import SwiftData
-import ChiselKit
 
 struct AboutView: View {
     @Bindable var viewModel: ChiselViewModel
