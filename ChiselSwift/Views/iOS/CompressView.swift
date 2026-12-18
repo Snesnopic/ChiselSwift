@@ -107,6 +107,7 @@ struct CompressView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: { showGlobalLogs.toggle() }) {
                     Image(systemName: "terminal")
+                        .accessibilityLabel("Global logs")
                 }
             }
             ToolbarItem(placement: .navigationBarTrailing) {
