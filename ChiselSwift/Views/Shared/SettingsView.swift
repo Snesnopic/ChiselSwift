@@ -147,18 +147,6 @@ private func selectFolder() {
                     }
 
                     Section {
-                        Toggle("Keep each JPEG baseline or progressive as it is", isOn: Binding(get: { !progressiveJpeg }, set: { progressiveJpeg = !$0 }))
-                    } footer: {
-                        Text("Otherwise each JPEG becomes baseline or progressive, whichever is smaller. The image itself never changes.")
-                    }
-
-                    Section {
-                        Toggle("Exhaustive FLAC search", isOn: $exhaustiveFlac)
-                    } footer: {
-                        Text("FLAC files try every block size and predictor instead of working from estimates. They come out slightly smaller, but encoding takes many times longer.")
-                    }
-
-                    Section {
                         Toggle("Hide unsupported subfiles", isOn: $hideUnsupported)
                     } footer: {
                         Text("Many container files, such as PDFs, contain a lot of internal files that can't be processed. This option hides these files.")
@@ -246,11 +234,25 @@ private func selectFolder() {
                             Text("Amount of iterations of the zopfli algorithm on deflate files (pngs, pdfs, archives).")
                         }
 
+                        Section {
+                            Toggle("Keep each JPEG baseline or progressive as it is", isOn: Binding(get: { !progressiveJpeg }, set: { progressiveJpeg = !$0 }))
+                        } footer: {
+                            Text("Otherwise each JPEG becomes baseline or progressive, whichever is smaller. The image itself never changes.")
+                        }
+
+                        Section {
+                            Toggle("Exhaustive FLAC search", isOn: $exhaustiveFlac)
+                        } footer: {
+                            Text("FLAC files try every block size and predictor instead of working from estimates. They come out slightly smaller, but encoding takes many times longer.")
+                        }
+
                         // reset defaults button for safety
                         Section {
                             Button(role: .destructive) {
                                 iterations = 15
                                 iterationsLarge = 5
+                                progressiveJpeg = true
+                                exhaustiveFlac = false
                             } label: {
                                 Text("Reset advanced parameters to defaults")
                             }
