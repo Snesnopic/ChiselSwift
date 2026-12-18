@@ -5,6 +5,16 @@
       "comment" : "Siri phrases to run the Compress with Chisel shortcut.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Dateien mit ${applicationName} komprimieren",
+              "${applicationName} ausführen",
+              "Dateien mit ${applicationName} verkleinern"
+            ]
+          }
+        },
         "en" : {
           "stringSet" : {
             "state" : "new",
@@ -15,6 +25,26 @@
             ]
           }
         },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Comprimir archivos con ${applicationName}",
+              "Ejecutar ${applicationName}",
+              "Reducir archivos con ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Compresser des fichiers avec ${applicationName}",
+              "Lancer ${applicationName}",
+              "Réduire des fichiers avec ${applicationName}"
+            ]
+          }
+        },
         "it" : {
           "stringSet" : {
             "state" : "translated",
@@ -22,6 +52,66 @@
               "Comprimi i file con ${applicationName}",
               "Avvia ${applicationName}",
               "Riduci i file con ${applicationName}"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}로 파일 압축",
+              "${applicationName} 실행",
+              "${applicationName}로 파일 줄이기"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Comprimeer bestanden met ${applicationName}",
+              "Start ${applicationName}",
+              "Verklein bestanden met ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Сжать файлы с помощью ${applicationName}",
+              "Запустить ${applicationName}",
+              "Уменьшить файлы с помощью ${applicationName}"
+            ]
+          }
+        },
+        "sv" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Komprimera filer med ${applicationName}",
+              "Kör ${applicationName}",
+              "Krymp filer med ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用${applicationName}压缩文件",
+              "运行${applicationName}",
+              "用${applicationName}缩小文件"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用${applicationName}壓縮檔案",
+              "執行${applicationName}",
+              "用${applicationName}縮小檔案"
             ]
           }
         }
