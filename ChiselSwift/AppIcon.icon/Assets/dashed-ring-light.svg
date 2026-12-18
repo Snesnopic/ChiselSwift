@@ -1,0 +1,17 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip_canvas)">
+<path d="M 521.51 260.21 A 205.5 201 0 0 1 525.05 321.26" stroke="white" stroke-width="32" stroke-linecap="round"/>
+<path d="M 507.65 385.03 A 205.5 201 0 0 1 473.81 435.84" stroke="white" stroke-width="32" stroke-linecap="round"/>
+<path d="M 421.85 476.86 A 205.5 201 0 0 1 364.80 498.27" stroke="white" stroke-width="32" stroke-linecap="round"/>
+<path d="M 298.66 501.86 A 205.5 201 0 0 1 239.54 486.75" stroke="white" stroke-width="32" stroke-linecap="round"/>
+<path d="M 183.39 451.72 A 205.5 201 0 0 1 144.08 405.07" stroke="white" stroke-width="32" stroke-linecap="round"/>
+<path d="M 119.45 343.62 A 205.5 201 0 0 1 115.95 282.74" stroke="white" stroke-width="32" stroke-linecap="round"/>
+<path d="M 133.35 218.97 A 205.5 201 0 0 1 167.19 168.16" stroke="white" stroke-width="32" stroke-linecap="round"/>
+<path d="M 219.15 127.14 A 205.5 201 0 0 1 276.20 105.73" stroke="white" stroke-width="32" stroke-linecap="round"/>
+<path d="M 342.34 102.14 A 205.5 201 0 0 1 401.46 117.25" stroke="white" stroke-width="32" stroke-linecap="round"/>
+<path d="M 457.61 152.28 A 205.5 201 0 0 1 496.92 198.93" stroke="white" stroke-width="32" stroke-linecap="round"/>
+</g>
+<defs>
+<clipPath id="clip_canvas"><rect width="1024" height="1024" fill="white"/></clipPath>
+</defs>
+</svg>
