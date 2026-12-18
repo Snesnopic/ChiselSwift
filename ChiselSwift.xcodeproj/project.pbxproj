@@ -94,8 +94,6 @@
 			name = ChiselSwift;
 			packageProductDependencies = (
 				9D86508B2F8C2CE100A03D31 /* Chisel */,
-				9DD5A8CA2F96568800F54E92 /* Chisel */,
-				9DD5A9142F96A2AD00F54E92 /* Chisel */,
 			);
 			productName = testchisel;
 			productReference = 9D86507C2F8C2CB700A03D31 /* Chisel.app */;
@@ -444,14 +442,6 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		9D86508B2F8C2CE100A03D31 /* Chisel */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = Chisel;
-		};
-		9DD5A8CA2F96568800F54E92 /* Chisel */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = Chisel;
-		};
-		9DD5A9142F96A2AD00F54E92 /* Chisel */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Chisel;
 		};
