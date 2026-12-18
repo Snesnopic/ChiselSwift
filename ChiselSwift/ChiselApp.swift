@@ -3,22 +3,32 @@ import SwiftData
 
 @main
 struct ChiselApp: App {
-    var body: some Scene {
+    #if os(macOS)
+    @NSApplicationDelegateAdaptor(ChiselAppDelegate.self) private var appDelegate
+    #endif
 
-        WindowGroup {
+    var body: some Scene {
+        #if os(macOS)
+        Window("Chisel", id: "main") {
             MainNavigationContainerView()
         }
         .modelContainer(for: CompressionStat.self)
-        #if os(macOS)
+        .handlesExternalEvents(matching: ["*"])
         .withMacOSCommands()
-        #endif
-        #if os(macOS)
+
         Settings {
             SettingsView()
         }
+
         Window("About", id: "about") {
             AboutView(viewModel: ChiselViewModel())
         }
+        .handlesExternalEvents(matching: [])
+        #else
+        WindowGroup(id: "main") {
+            MainNavigationContainerView()
+        }
+        .modelContainer(for: CompressionStat.self)
         #endif
     }
 }

@@ -12,6 +12,7 @@ enum NavigationSection: String, Hashable {
 
 struct MainNavigationContainerView: View {
     @State private var viewModel = ChiselViewModel()
+    @State private var incomingFiles = IncomingFilesCoordinator.shared
     @State private var columnVisibility = NavigationSplitViewVisibility.all
 
     // navigation state
@@ -34,6 +35,7 @@ struct MainNavigationContainerView: View {
     @AppStorage("outputMode") private var outputMode: OutputMode = .keepOriginal
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
@@ -197,6 +199,26 @@ struct MainNavigationContainerView: View {
                 Text("To save files alongside the originals, Chisel needs permission to access '\(missingFolderURL?.lastPathComponent ?? "the folder")'. Please select it in the next screen to grant access.")
             }
         }
+        .onAppear {
+            incomingFiles.openMainWindow = { openWindow(id: "main") }
+            importIncomingFiles()
+        }
+        .onChange(of: incomingFiles.revision) {
+            importIncomingFiles()
+        }
+        .onChange(of: viewModel.isProcessing) { _, isProcessing in
+            if !isProcessing {
+                importIncomingFiles()
+            }
+        }
+    }
+
+    private func importIncomingFiles() {
+        guard !viewModel.isProcessing else { return }
+        let urls = incomingFiles.takePendingURLs()
+        guard !urls.isEmpty else { return }
+        selectedSection = .compression
+        viewModel.addFiles(urls: urls, recursive: recursiveFolderImport)
     }
 
     // checks output-folder/write permissions before starting a batch; if something

@@ -123,12 +123,14 @@ final class ChiselViewModel {
         Task {
             defer { importTaskCount -= 1 }
             for rootURL in urls {
-                // start accessing the root folder/file provided by the system
-                guard rootURL.startAccessingSecurityScopedResource() else {
+                // start accessing the root folder/file provided by the system; direct macos paths aren't security-scoped
+                let accessing = rootURL.startAccessingSecurityScopedResource()
+                if accessing {
+                    activeSecurityBookmarks.insert(rootURL)
+                } else if !FileManager.default.isReadableFile(atPath: rootURL.path) {
                     print("FAILED TO ACCESS SECURITY SCOPED RESOURCE: \(rootURL.lastPathComponent)")
                     continue
                 }
-                activeSecurityBookmarks.insert(rootURL)
 
                 var filesToProcess: [URL] = []
                 var isDir: ObjCBool = false

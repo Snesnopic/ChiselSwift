@@ -22,10 +22,13 @@
 		9DAF634B2F8C3D1700B87EE5 /* Exceptions for "ChiselSwift" folder in "ChiselSwift" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"Info-macOS.plist",
 				Info.plist,
 			);
 			platformFiltersByRelativePath = {
+				MacOSIntegration.swift = (macos, );
 				MenuBarProgressManager.swift = (macos, );
+				ServicesMenu.xcstrings = (macos, );
 				Views/iOS/CompressView.swift = (ios, );
 				Views/iOS/MainNavigationContainerView.swift = (ios, );
 				Views/macOS/CompressionListView.swift = (macos, );
@@ -329,6 +332,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ChiselSwift/Info.plist;
+				"INFOPLIST_FILE[sdk=macosx*]" = "ChiselSwift/Info-macOS.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Chisel;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
@@ -379,6 +383,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ChiselSwift/Info.plist;
+				"INFOPLIST_FILE[sdk=macosx*]" = "ChiselSwift/Info-macOS.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Chisel;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
