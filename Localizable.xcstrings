@@ -3464,6 +3464,71 @@
         }
       }
     },
+    "Each smaller file keeps its original's modification date instead of the date it was saved." : {
+      "comment" : "Explanation of the 'Keep the original modification date' setting.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede kleinere Datei behält das Änderungsdatum ihres Originals statt des Datums, an dem sie gespeichert wurde."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada archivo más pequeño conserva la fecha de modificación de su original en lugar de la fecha en que se guardó."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque fichier plus petit garde la date de modification de son original au lieu de la date de son enregistrement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni file più piccolo conserva la data di ultima modifica dell'originale invece di quella in cui è stato salvato."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "작아진 파일은 저장한 날짜 대신 원본의 수정한 날짜를 유지합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elk kleiner bestand houdt de wijzigingsdatum van het origineel in plaats van de datum waarop het is opgeslagen."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждый уменьшенный файл получает дату изменения оригинала, а не дату сохранения."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varje mindre fil behåller originalets ändringsdatum i stället för datumet då den sparades."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个较小的文件保留原文件的修改日期，而不是保存时的日期。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每個較小的檔案都會保留原始檔案的修改日期，而不是儲存時的日期。"
+          }
+        }
+      }
+    },
     "Error" : {
       "comment" : "VoiceOver label of a file's status icon: failed.",
       "localizations" : {
@@ -5019,6 +5084,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保持每個 JPEG 原有的基線或漸進式格式"
+          }
+        }
+      }
+    },
+    "Keep the original modification date" : {
+      "comment" : "Settings toggle: compressed files get the modification date of their originals.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ursprüngliches Änderungsdatum beibehalten"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conservar la fecha de modificación original"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conserver la date de modification d'origine"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantieni la data di modifica originale"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "원래 수정한 날짜 유지"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oorspronkelijke wijzigingsdatum behouden"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранять исходную дату изменения"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behåll det ursprungliga ändringsdatumet"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留原始修改日期"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留原始修改日期"
           }
         }
       }

@@ -77,6 +77,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
         let progressiveJpeg = defaults.object(forKey: "progressiveJpeg") as? Bool ?? true
         let exhaustiveFlac = defaults.bool(forKey: "exhaustiveFlac")
         let copyUnchanged = defaults.bool(forKey: "copyUnchanged")
+        let keepModificationTime = defaults.bool(forKey: "keepModificationTime")
 
         // 2. setup isolated swiftdata context
         let container = try ModelContainer(for: CompressionStat.self)
@@ -92,6 +93,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
             breakSignatures: breakSignatures,
             progressiveJpeg: progressiveJpeg,
             exhaustiveFlac: exhaustiveFlac,
+            keepModificationTime: keepModificationTime,
             threads: threads,
             outputDirectory: nil
         )

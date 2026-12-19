@@ -66,6 +66,8 @@ final class ChiselViewModel {
     @AppStorage("exhaustiveFlac") private var exhaustiveFlac: Bool = false
     @ObservationIgnored
     @AppStorage("copyUnchanged") private var copyUnchanged: Bool = false
+    @ObservationIgnored
+    @AppStorage("keepModificationTime") private var keepModificationTime: Bool = false
     var sessionAuthorizedFolders: Set<URL> = []
     // why the last run couldn't start, for the views to show
     var startError: String?
@@ -277,6 +279,7 @@ final class ChiselViewModel {
             breakSignatures: breakSignatures,
             progressiveJpeg: progressiveJpeg,
             exhaustiveFlac: exhaustiveFlac,
+            keepModificationTime: keepModificationTime,
             dryRun: dryRun,
             threads: UInt32(threads)
         )

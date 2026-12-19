@@ -16,6 +16,7 @@ struct SettingsView: View {
     @AppStorage("outputMode") private var outputMode: OutputMode = .keepOriginal
     @AppStorage("outputFolderBookmark") private var outputFolderBookmark: Data?
     @AppStorage("copyUnchanged") private var copyUnchanged: Bool = false
+    @AppStorage("keepModificationTime") private var keepModificationTime: Bool = false
 
     @State private var isFolderPickerPresented = false
 
@@ -126,6 +127,12 @@ private func selectFolder() {
                         Text("General options")
                     } footer: {
                         Text(outputModeDescription)
+                    }
+
+                    Section {
+                        Toggle("Keep the original modification date", isOn: $keepModificationTime)
+                    } footer: {
+                        Text("Each smaller file keeps its original's modification date instead of the date it was saved.")
                     }
 
                     Section {
