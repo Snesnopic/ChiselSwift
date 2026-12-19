@@ -880,7 +880,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accanto all'originale (a.compressed.pdf)"
+            "value" : "Copia accanto (a.compressed.pdf)"
           }
         },
         "ko" : {
@@ -2903,7 +2903,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cartella di destinazione personalizzata"
+            "value" : "Cartella personalizzata"
           }
         },
         "ko" : {
