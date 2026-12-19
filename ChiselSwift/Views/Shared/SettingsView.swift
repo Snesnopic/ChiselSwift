@@ -101,7 +101,7 @@ private func selectFolder() {
 
                                 Spacer()
 
-                                Button(outputFolderURL != nil ? outputFolderURL!.displayFolderName : "Choose folder...") {
+                                Button(outputFolderURL?.displayFolderName ?? String(localized: "Choose folder...")) {
                                     #if os(macOS)
                                     selectFolder()
                                     #else
