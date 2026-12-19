@@ -180,7 +180,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
                     )
                     context.insert(stat)
                 }
-            case .skipped(let path, let reason, _, _, let isContainer) where !isContainer:
+            case .skipped(let path, let reason, _, _, _, let isContainer) where !isContainer:
                 if reason == .junk { junk.insert(path) }
                 settle(path)
             case .error(let path, _, _, let isContainer) where !isContainer:

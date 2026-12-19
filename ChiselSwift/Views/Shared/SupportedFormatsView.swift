@@ -6,7 +6,7 @@ struct SupportedFormatsView: View {
 
     var groupedFormats: [FileCategory: [String]] {
         Dictionary(grouping: extensions) { ext in
-            FileCategory.category(for: ext)
+            Chisel.category(forExtension: ext)
         }
     }
 

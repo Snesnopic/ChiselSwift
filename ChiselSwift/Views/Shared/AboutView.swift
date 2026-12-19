@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import ChiselKit
 
 struct AboutView: View {
     @Bindable var viewModel: ChiselViewModel
@@ -11,7 +12,7 @@ struct AboutView: View {
         let copyrightString = Bundle.main.infoDictionary?["NSHumanReadableCopyright"] as? String ?? "Copyright © 2026 Snesnopic"
         let extensions = viewModel.supportedExtensions
         let groupedFormats: [FileCategory: [String]] = Dictionary(grouping: extensions) { ext in
-            FileCategory.category(for: ext)
+            Chisel.category(forExtension: ext)
         }
 
         ScrollView {

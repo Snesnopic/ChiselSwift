@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
+import ChiselKit
 
 struct CompressView: View {
     @State private var missingFolderURL: URL?
@@ -294,7 +295,7 @@ struct CompressView: View {
                     ForEach($viewModel.unsupportedURLs, id: \.self) { url in
                         let realUrl = url.wrappedValue
                         HStack {
-                            let category = FileCategory.category(for: realUrl.pathExtension)
+                            let category = Chisel.category(forExtension: realUrl.pathExtension)
 
                             Image(systemName: category.iconName)
                                 .frame(width: 24, height: 24)

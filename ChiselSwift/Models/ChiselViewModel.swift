@@ -206,9 +206,11 @@ final class ChiselViewModel {
         if recursive {
             if let enumerator = FileManager.default.enumerator(at: url, includingPropertiesForKeys: [.isDirectoryKey], options: options) {
                 for case let fileURL as URL in enumerator {
-                    if let resourceValues = try? fileURL.resourceValues(forKeys: [.isDirectoryKey]),
-                       let isDirectory = resourceValues.isDirectory, !isDirectory {
+                    guard let isDirectory = (try? fileURL.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory else { continue }
+                    if !isDirectory {
                         files.append(fileURL)
+                    } else if Chisel.isSkippedFolder(fileURL) {
+                        enumerator.skipDescendants()
                     }
                 }
             }
@@ -438,23 +440,13 @@ final class ChiselViewModel {
                     }
                 }
 
-            case .skipped(let path, let reason, let message, let parentContainer, let isContainerSelf):
+            case .skipped(let path, let reason, let isUnsupported, let message, let parentContainer, let isContainerSelf):
                 // files that are supported but were left alone stay visible; the rest is what "hide unsupported" hides
-                let shouldHideChild: Bool
-                let computedStatus: FileItem.ProcessingStatus
-                switch reason {
-                case .noImprovement:
-                    shouldHideChild = false
-                    computedStatus = .noGain
-                case .interrupted:
-                    shouldHideChild = false
-                    computedStatus = .stopped
-                case .signed, .readOnly, .changedDuringRun:
-                    shouldHideChild = false
-                    computedStatus = .skipped
-                case .junk, .empty, .unsupported, .nestingTooDeep, .nothingToDo:
-                    shouldHideChild = hideUnsupported
-                    computedStatus = .skipped
+                let shouldHideChild = isUnsupported && hideUnsupported
+                let computedStatus: FileItem.ProcessingStatus = switch reason {
+                case .noImprovement: .noGain
+                case .interrupted: .stopped
+                default: .skipped
                 }
                 if reason == .junk { junkPaths.insert(path) }
                 let skipNote: String? = switch reason {
