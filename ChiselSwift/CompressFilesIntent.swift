@@ -72,7 +72,7 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
         let iterationsLarge = UInt32(defaults.integer(forKey: "iterationsLarge") == 0 ? 5 : defaults.integer(forKey: "iterationsLarge"))
         let threads = UInt32(defaults.integer(forKey: "threads") == 0 ? max(1, ProcessInfo.processInfo.activeProcessorCount / 2) : defaults.integer(forKey: "threads"))
         let preserveMetadata = defaults.object(forKey: "preserveMetadata") as? Bool ?? true
-        let verifyChecksums = defaults.bool(forKey: "verifyChecksums")
+        let verifyChecksums = defaults.object(forKey: "verifyChecksums") as? Bool ?? true
         let breakSignatures = defaults.bool(forKey: "breakSignatures")
         let progressiveJpeg = defaults.object(forKey: "progressiveJpeg") as? Bool ?? true
         let exhaustiveFlac = defaults.bool(forKey: "exhaustiveFlac")

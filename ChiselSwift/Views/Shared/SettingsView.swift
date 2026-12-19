@@ -6,7 +6,7 @@ struct SettingsView: View {
     @AppStorage("iterations") private var iterations: Int = 15
     @AppStorage("iterationsLarge") private var iterationsLarge: Int = 5
     @AppStorage("preserveMetadata") private var preserveMetadata: Bool = true
-    @AppStorage("verifyChecksums") private var verifyChecksums: Bool = false
+    @AppStorage("verifyChecksums") private var verifyChecksums: Bool = true
     @AppStorage("breakSignatures") private var breakSignatures: Bool = false
     @AppStorage("progressiveJpeg") private var progressiveJpeg: Bool = true
     @AppStorage("exhaustiveFlac") private var exhaustiveFlac: Bool = false
@@ -138,13 +138,13 @@ private func selectFolder() {
                     Section {
                         Toggle("Preserve file metadata", isOn: $preserveMetadata)
                     } footer: {
-                        Text("Keeps EXIF, XMP, color profiles, and timestamps. Disabling this yields slightly better compression but strips most non-essential data.")
+                        Text("Keeps EXIF, XMP, color profiles, and audio tags such as title and artist. Turning it off gives slightly smaller files but strips most non-essential data, audio tags included.")
                     }
 
                     Section {
                         Toggle("Verify data integrity", isOn: $verifyChecksums)
                     } footer: {
-                        Text("Perform an extra check after each compression to ensure the content of the modified file perfectly matches the original file. Guarantees that your files don't degrade in quality, but makes processing slower.")
+                        Text("After each compression, checks that the content still matches the original, and keeps the original if it doesn't. Makes processing slightly slower.")
                     }
 
                     Section {

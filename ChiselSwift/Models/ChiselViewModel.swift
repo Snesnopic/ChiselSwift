@@ -57,7 +57,7 @@ final class ChiselViewModel {
     @ObservationIgnored
     @AppStorage("preserveMetadata") private var preserveMetadata: Bool = true
     @ObservationIgnored
-    @AppStorage("verifyChecksums") private var verifyChecksums: Bool = false
+    @AppStorage("verifyChecksums") private var verifyChecksums: Bool = true
     @ObservationIgnored
     @AppStorage("breakSignatures") private var breakSignatures: Bool = false
     @ObservationIgnored

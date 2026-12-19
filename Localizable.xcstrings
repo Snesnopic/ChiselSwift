@@ -856,6 +856,71 @@
         }
       }
     },
+    "After each compression, checks that the content still matches the original, and keeps the original if it doesn't. Makes processing slightly slower." : {
+      "comment" : "Detailed explanation of the 'Verify data integrity' setting.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüft nach jeder Komprimierung, ob der Inhalt noch dem Original entspricht, und behält andernfalls das Original. Verlangsamt die Verarbeitung nur wenig."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras cada compresión, comprueba que el contenido sigue coincidiendo con el original y, si no coincide, conserva el original. Ralentiza un poco el procesamiento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après chaque compression, vérifie que le contenu correspond toujours à l'original et, si ce n'est pas le cas, conserve l'original. Ralentit légèrement le traitement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo ogni compressione controlla che il contenuto corrisponda ancora all'originale e, se non corrisponde, tiene l'originale. Rallenta di poco l'elaborazione."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축할 때마다 내용이 원본과 여전히 일치하는지 확인하고, 일치하지 않으면 원본을 유지합니다. 처리 속도가 약간 느려집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleert na elke compressie of de inhoud nog overeenkomt met het origineel en behoudt anders het origineel. Maakt de verwerking iets trager."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После каждого сжатия проверяет, что содержимое по-прежнему совпадает с оригиналом, а если нет, оставляет оригинал. Немного замедляет обработку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollerar efter varje komprimering att innehållet fortfarande motsvarar originalet och behåller annars originalet. Gör bearbetningen något långsammare."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次压缩后检查内容是否仍与原始文件一致，如不一致则保留原始文件。处理速度会略微变慢。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次壓縮後檢查內容是否仍與原始檔案一致，如不一致則保留原始檔案。處理速度會略微變慢。"
+          }
+        }
+      }
+    },
     "Alongside original (a.compressed.pdf)" : {
       "comment" : "Output mode option to save the compressed file next to the original, as name.compressed.ext.",
       "localizations" : {
@@ -5153,67 +5218,67 @@
         }
       }
     },
-    "Keeps EXIF, XMP, color profiles, and timestamps. Disabling this yields slightly better compression but strips most non-essential data." : {
+    "Keeps EXIF, XMP, color profiles, and audio tags such as title and artist. Turning it off gives slightly smaller files but strips most non-essential data, audio tags included." : {
       "comment" : "Detailed explanation of the 'Preserve metadata' setting.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Behält EXIF, XMP, Farbprofile und Zeitstempel bei. Ohne diese Option wird etwas besser komprimiert, aber die meisten nicht wesentlichen Daten werden entfernt."
+            "value" : "Behält EXIF, XMP, Farbprofile und Audio-Tags wie Titel und Interpret bei. Ohne diese Option werden die Dateien etwas kleiner, aber die meisten nicht wesentlichen Daten gehen verloren, auch die Audio-Tags."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conserva EXIF, XMP, perfiles de color y fechas. Desactivarlo comprime algo más, pero elimina la mayoría de los datos no esenciales."
+            "value" : "Conserva EXIF, XMP, perfiles de color y etiquetas de audio como el título y el artista. Desactivarlo da archivos algo más pequeños, pero elimina la mayoría de los datos no esenciales, incluidas las etiquetas de audio."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conserve les données EXIF et XMP, les profils colorimétriques et les dates. Le désactiver améliore légèrement la compression, mais supprime la plupart des données non essentielles."
+            "value" : "Conserve les données EXIF et XMP, les profils colorimétriques et les tags audio comme le titre et l'artiste. Le désactiver donne des fichiers un peu plus petits, mais supprime la plupart des données non essentielles, tags audio compris."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantiene EXIF, XMP, profili colore e date. Disattivandolo si ottiene una compressione leggermente migliore, ma si rimuove gran parte dei dati non essenziali."
+            "value" : "Mantiene EXIF, XMP, profili colore e tag audio come titolo e artista. Disattivandolo si ottengono file un po' più piccoli, ma si perde gran parte dei dati non essenziali, compresi i tag audio."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EXIF, XMP, 색상 프로파일 및 타임스탬프를 유지합니다. 끄면 압축률이 약간 좋아지지만 대부분의 비필수 데이터가 제거됩니다."
+            "value" : "EXIF, XMP, 색상 프로파일 및 제목, 아티스트와 같은 오디오 태그를 유지합니다. 끄면 파일이 조금 더 작아지지만 오디오 태그를 포함한 대부분의 비필수 데이터가 제거됩니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Behoudt EXIF, XMP, kleurprofielen en tijdstempels. Uitschakelen geeft iets betere compressie, maar verwijdert de meeste niet-essentiële gegevens."
+            "value" : "Behoudt EXIF, XMP, kleurprofielen en audiotags zoals titel en artiest. Uitschakelen geeft iets kleinere bestanden, maar verwijdert de meeste niet-essentiële gegevens, ook de audiotags."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохраняет EXIF, XMP, цветовые профили и даты. Если отключить, сжатие будет немного лучше, но большая часть несущественных данных будет удалена."
+            "value" : "Сохраняет EXIF, XMP, цветовые профили и аудиотеги, например название и исполнителя. Если отключить, файлы станут немного меньше, но большая часть несущественных данных, включая аудиотеги, будет удалена."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Behåller EXIF, XMP, färgprofiler och tidsstämplar. Om du stänger av det blir komprimeringen något bättre, men de flesta icke-nödvändiga data tas bort."
+            "value" : "Behåller EXIF, XMP, färgprofiler och ljudtaggar som titel och artist. Om du stänger av det blir filerna något mindre, men de flesta icke-nödvändiga data tas bort, även ljudtaggarna."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保留 EXIF、XMP、颜色描述文件和时间戳。关闭后压缩效果略好，但会移除大部分非必要数据。"
+            "value" : "保留 EXIF、XMP、颜色描述文件以及标题和艺人等音频标签。关闭后文件会略小，但会移除大部分非必要数据，包括音频标签。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保留 EXIF、XMP、色彩描述檔和時間戳記。關閉後壓縮效果略佳，但會移除大部分非必要資料。"
+            "value" : "保留 EXIF、XMP、色彩描述檔以及標題和藝人等音訊標籤。關閉後檔案會略小，但會移除大部分非必要資料，包括音訊標籤。"
           }
         }
       }
@@ -6388,71 +6453,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "覆寫原始檔案"
-          }
-        }
-      }
-    },
-    "Perform an extra check after each compression to ensure the content of the modified file perfectly matches the original file. Guarantees that your files don't degrade in quality, but makes processing slower." : {
-      "comment" : "Detailed explanation of the 'Verify data integrity' setting.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Führt nach jeder Komprimierung eine zusätzliche Prüfung durch, ob der Inhalt der geänderten Datei genau dem Original entspricht. Garantiert, dass deine Dateien nicht an Qualität verlieren, verlangsamt aber die Verarbeitung."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Realiza una comprobación adicional tras cada compresión para asegurarse de que el contenido del archivo modificado coincide exactamente con el original. Garantiza que los archivos no pierdan calidad, pero ralentiza el procesamiento."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Effectue une vérification supplémentaire après chaque compression pour s'assurer que le contenu du fichier modifié correspond exactement à l'original. Garantit que vos fichiers ne perdent pas en qualité, mais ralentit le traitement."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esegue un controllo aggiuntivo dopo ogni compressione per assicurarsi che il contenuto del file modificato corrisponda esattamente all'originale. Garantisce che i file non perdano qualità, ma rallenta l'elaborazione."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "압축할 때마다 추가로 검사하여 수정된 파일의 내용이 원본과 정확히 일치하는지 확인합니다. 파일 품질이 저하되지 않도록 보장하지만 처리 속도가 느려집니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voert na elke compressie een extra controle uit om zeker te weten dat de inhoud van het gewijzigde bestand precies overeenkomt met het origineel. Garandeert dat je bestanden geen kwaliteit verliezen, maar maakt de verwerking trager."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выполняет дополнительную проверку после каждого сжатия, чтобы убедиться, что содержимое измененного файла в точности совпадает с оригиналом. Гарантирует, что файлы не теряют в качестве, но замедляет обработку."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gör en extra kontroll efter varje komprimering för att säkerställa att innehållet i den ändrade filen exakt motsvarar originalet. Garanterar att filerna inte förlorar kvalitet, men gör bearbetningen långsammare."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每次压缩后执行额外检查，确保修改后文件的内容与原始文件完全一致。可保证文件质量不会下降，但会减慢处理速度。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每次壓縮後執行額外檢查，確保修改後檔案的內容與原始檔案完全一致。可保證檔案品質不會下降，但會減慢處理速度。"
           }
         }
       }
