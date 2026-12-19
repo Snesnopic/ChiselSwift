@@ -54,7 +54,7 @@ enum OutputMode: String, CaseIterable, Identifiable {
         switch self {
         case .overwrite:
             print("OVERWRITING ORIGINAL: \(original.lastPathComponent)")
-            return restoringPermissions(try fm.replaceItemAt(original, withItemAt: compressed) ?? original)
+            return restoringPermissions(try Self.replace(original, with: compressed))
 
         case .sideBySide:
             let newURL = Self.uniqueURL(for: originalNoExt.appendingPathExtension("compressed").appendingPathExtension(ext))
@@ -85,6 +85,23 @@ enum OutputMode: String, CaseIterable, Identifiable {
             try fm.moveItem(at: compressed, to: destURL)
             return restoringPermissions(destURL)
         }
+    }
+
+    // replaceItemAt can't cross volumes: a result from another one (e.g. for an external disk) moves to the original's first
+    nonisolated private static func replace(_ original: URL, with compressed: URL) throws -> URL {
+        let fm = FileManager.default
+        let volumes = [original, compressed].map { (try? $0.resourceValues(forKeys: [.volumeIdentifierKey]))?.volumeIdentifier as? NSObject }
+        if let volume = volumes[0], volume.isEqual(volumes[1]) {
+            return try fm.replaceItemAt(original, withItemAt: compressed) ?? original
+        }
+        let folder = try fm.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: original, create: true)
+        defer { try? fm.removeItem(at: folder) }
+        let staged = folder.appendingPathComponent(original.lastPathComponent)
+        // the working copy stays where it is until the original is replaced, for the intent to return if that fails
+        try fm.copyItem(at: compressed, to: staged)
+        let result = try fm.replaceItemAt(original, withItemAt: staged) ?? original
+        try? fm.removeItem(at: compressed)
+        return result
     }
 
     enum PlacementError: Error {
