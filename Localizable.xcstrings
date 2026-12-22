@@ -856,67 +856,67 @@
         }
       }
     },
-    "After each compression, checks that the content still matches the original, and keeps the original if it doesn't. Makes processing slightly slower." : {
+    "After each compression, checks that the content matches the original exactly." : {
       "comment" : "Detailed explanation of the 'Verify data integrity' setting.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prüft nach jeder Komprimierung, ob der Inhalt noch dem Original entspricht, und behält andernfalls das Original. Verlangsamt die Verarbeitung nur wenig."
+            "value" : "Prüft nach jeder Komprimierung, ob der Inhalt genau dem Original entspricht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tras cada compresión, comprueba que el contenido sigue coincidiendo con el original y, si no coincide, conserva el original. Ralentiza un poco el procesamiento."
+            "value" : "Tras cada compresión, comprueba que el contenido coincide exactamente con el original."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Après chaque compression, vérifie que le contenu correspond toujours à l'original et, si ce n'est pas le cas, conserve l'original. Ralentit légèrement le traitement."
+            "value" : "Après chaque compression, vérifie que le contenu correspond exactement à l'original."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dopo ogni compressione controlla che il contenuto corrisponda ancora all'originale e, se non corrisponde, tiene l'originale. Rallenta di poco l'elaborazione."
+            "value" : "Dopo ogni compressione controlla che il contenuto corrisponda esattamente all'originale."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "압축할 때마다 내용이 원본과 여전히 일치하는지 확인하고, 일치하지 않으면 원본을 유지합니다. 처리 속도가 약간 느려집니다."
+            "value" : "압축할 때마다 내용이 원본과 정확히 일치하는지 확인합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleert na elke compressie of de inhoud nog overeenkomt met het origineel en behoudt anders het origineel. Maakt de verwerking iets trager."
+            "value" : "Controleert na elke compressie of de inhoud precies overeenkomt met het origineel."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "После каждого сжатия проверяет, что содержимое по-прежнему совпадает с оригиналом, а если нет, оставляет оригинал. Немного замедляет обработку."
+            "value" : "После каждого сжатия проверяет, что содержимое точно совпадает с оригиналом."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontrollerar efter varje komprimering att innehållet fortfarande motsvarar originalet och behåller annars originalet. Gör bearbetningen något långsammare."
+            "value" : "Kontrollerar efter varje komprimering att innehållet exakt motsvarar originalet."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每次压缩后检查内容是否仍与原始文件一致，如不一致则保留原始文件。处理速度会略微变慢。"
+            "value" : "每次压缩后检查内容是否与原文件完全一致。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每次壓縮後檢查內容是否仍與原始檔案一致，如不一致則保留原始檔案。處理速度會略微變慢。"
+            "value" : "每次壓縮後檢查內容是否與原始檔案完全相同。"
           }
         }
       }

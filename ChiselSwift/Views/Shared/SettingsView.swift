@@ -144,7 +144,7 @@ private func selectFolder() {
                     Section {
                         Toggle("Verify data integrity", isOn: $verifyChecksums)
                     } footer: {
-                        Text("After each compression, checks that the content still matches the original, and keeps the original if it doesn't. Makes processing slightly slower.")
+                        Text("After each compression, checks that the content matches the original exactly.")
                     }
 
                     Section {
