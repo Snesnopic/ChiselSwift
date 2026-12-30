@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
+import ChiselKit
 
 struct SettingsView: View {
     @AppStorage("iterations") private var iterations: Int = 15
@@ -17,12 +18,59 @@ struct SettingsView: View {
     @AppStorage("outputFolderBookmark") private var outputFolderBookmark: Data?
     @AppStorage("copyUnchanged") private var copyUnchanged: Bool = false
     @AppStorage("keepModificationTime") private var keepModificationTime: Bool = false
+    @AppStorage("useGpu") private var useGpu: Bool = false
+    @AppStorage(FormatIterationsSetting.key) private var formatIterationsText: String = ""
 
     @State private var isFolderPickerPresented = false
 
     @State private var showAdvancedSettings: Bool = false
 
+    // nil until the search for a GPU ends
+    @State private var gpuFound: Bool?
+
     private let maxSystemThreads = max(1, ProcessInfo.processInfo.activeProcessorCount)
+
+    private var highIterations: Bool {
+        let formats = FormatIterationsSetting.parse(formatIterationsText).values.map {
+            FormatIterationsSetting.effective($0, iterations: iterations, iterationsLarge: iterationsLarge)
+        }
+        return iterations > 100 || iterationsLarge > 30 || formats.contains { $0.iterations > 100 || $0.iterationsLarge > 30 }
+    }
+
+    // a box left empty takes the count shown in it, as in Chisel.exe
+    private func formatTitle(_ format: String) -> String {
+        switch format {
+        case "zip": String(localized: "ZIP and Office")
+        case "gzip": "gzip"
+        default: format.uppercased()
+        }
+    }
+
+    private func formatCount(_ format: String, large: Bool) -> some View {
+        let own = FormatIterationsSetting.parse(formatIterationsText)[format] ?? FormatIterations()
+        let shown = FormatIterationsSetting.effective(large ? FormatIterations(iterations: own.iterations) : own, iterations: iterations, iterationsLarge: iterationsLarge)
+        let value = large ? own.iterationsLarge : own.iterations
+        let label = "\(formatTitle(format)), \(large ? String(localized: "Large files") : String(localized: "Iterations"))"
+        let text = Binding<String>(
+            get: { value == 0 ? "" : String(value) },
+            set: { newText in
+                let count = UInt32(min(Int(newText.filter(\.isNumber).prefix(4)) ?? 0, 1000))
+                var formats = FormatIterationsSetting.parse(formatIterationsText)
+                var counts = formats[format] ?? FormatIterations()
+                if large { counts.iterationsLarge = count } else { counts.iterations = count }
+                formats[format] = counts
+                formatIterationsText = FormatIterationsSetting.text(formats)
+            }
+        )
+        return TextField("", text: text, prompt: Text(verbatim: String(large ? shown.iterationsLarge : shown.iterations)))
+            .labelsHidden()
+            .accessibilityLabel(label)
+            .multilineTextAlignment(.trailing)
+            .frame(width: 80)
+#if os(iOS)
+            .keyboardType(.numberPad)
+#endif
+    }
 
     // description based on the current output mode
     private var outputModeDescription: LocalizedStringKey {
@@ -144,7 +192,7 @@ private func selectFolder() {
                     Section {
                         Toggle("Verify data integrity", isOn: $verifyChecksums)
                     } footer: {
-                        Text("After each compression, checks that the content matches the original exactly.")
+                        Text("After each compression, runs an extra check to make sure the content matches the original exactly.")
                     }
 
                     Section {
@@ -192,6 +240,22 @@ private func selectFolder() {
                         Text("How many files to process in parallel. More threads will use more CPU but can also make the system unresponsive until all files are processed.")
                     }
 
+                    Section {
+                        Toggle("Use the GPU (experimental)", isOn: $useGpu)
+                            .disabled(gpuFound == false)
+                    } header: {
+                        Text("Performance")
+                    } footer: {
+                        if gpuFound == false {
+                            Text("Chisel found no GPU it can use.")
+                        } else {
+                            Text("Speeds up FLAC compression in exhaustive mode.")
+                        }
+                    }
+                    .task {
+                        if gpuFound == nil { gpuFound = await Chisel.gpuDeviceName() != nil }
+                    }
+
                     // MARK: - Advanced
                     Section {
                         Toggle("Show advanced compression parameters", isOn: $showAdvancedSettings)
@@ -232,25 +296,47 @@ private func selectFolder() {
                                     Text("Warning: high iteration count massively increases computational overhead.")
                                         .font(.caption)
                                 }
-                                .opacity((iterations > 100 || iterationsLarge > 30) ? 1 : 0)
+                                .opacity(highIterations ? 1 : 0)
                                 .foregroundStyle(.yellow)
                             }
                         } header: {
                             Text("Zopfli / Deflate")
                         } footer: {
-                            Text("Amount of iterations of the zopfli algorithm on deflate files (pngs, pdfs, archives).")
+                            Text("Iterations of the zopfli algorithm on deflate data. This covers formats such as PNG, PDF and ZIP. A higher number generally means smaller files but a longer processing time.")
                         }
 
                         Section {
-                            Toggle("Keep each JPEG baseline or progressive as it is", isOn: Binding(get: { !progressiveJpeg }, set: { progressiveJpeg = !$0 }))
+                            HStack {
+                                Spacer()
+                                Text("Iterations")
+                                    .frame(width: 80, alignment: .trailing)
+                                Text("Large files")
+                                    .frame(width: 80, alignment: .trailing)
+                            }
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            ForEach(FormatIterationsSetting.formats, id: \.self) { format in
+                                HStack {
+                                    Text(verbatim: formatTitle(format))
+                                    Spacer()
+                                    formatCount(format, large: false)
+                                    formatCount(format, large: true)
+                                }
+                            }
+                        } header: {
+                            Text("Iterations by format")
+                        }
+
+                        Section {
+                            Toggle("Convert JPEGs between baseline and progressive", isOn: $progressiveJpeg)
                         } footer: {
-                            Text("Otherwise each JPEG becomes baseline or progressive, whichever is smaller. The image itself never changes.")
+                            Text("When selected, tries both baseline and progressive and keeps the smaller one. Leave it unselected to guarantee maximum compatibility.")
                         }
 
                         Section {
                             Toggle("Exhaustive FLAC search", isOn: $exhaustiveFlac)
                         } footer: {
-                            Text("FLAC files try every block size and predictor instead of working from estimates. They come out slightly smaller, but encoding takes many times longer.")
+                            Text("The smallest possible FLAC files, but compression takes thousands of times longer.")
                         }
 
                         // reset defaults button for safety
@@ -258,6 +344,7 @@ private func selectFolder() {
                             Button(role: .destructive) {
                                 iterations = 15
                                 iterationsLarge = 5
+                                formatIterationsText = ""
                                 progressiveJpeg = true
                                 exhaustiveFlac = false
                             } label: {
@@ -281,6 +368,7 @@ private func selectFolder() {
                         }
                     }
                 }
+                .scrollDismissesKeyboard(.immediately)
 #endif
                 .navigationTitle("Settings")
 #if os(macOS)

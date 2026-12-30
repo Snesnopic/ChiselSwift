@@ -78,6 +78,8 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
         let exhaustiveFlac = defaults.bool(forKey: "exhaustiveFlac")
         let copyUnchanged = defaults.bool(forKey: "copyUnchanged")
         let keepModificationTime = defaults.bool(forKey: "keepModificationTime")
+        let useGpu = defaults.bool(forKey: "useGpu")
+        let formatIterations = FormatIterationsSetting.parse(defaults.string(forKey: FormatIterationsSetting.key) ?? "")
 
         // 2. setup isolated swiftdata context
         let container = try ModelContainer(for: CompressionStat.self)
@@ -94,6 +96,8 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
             progressiveJpeg: progressiveJpeg,
             exhaustiveFlac: exhaustiveFlac,
             keepModificationTime: keepModificationTime,
+            useGpu: useGpu,
+            formatIterations: formatIterations,
             threads: threads,
             outputDirectory: nil
         )
@@ -137,10 +141,9 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
 
         // 5. execute processing
         // every file chisel analyzes, the ones found inside containers too, counts once it reaches its final result;
-        // the total is only known once the analysis ends, since it keeps finding files inside containers until then
+        // the total grows during the run, since chisel recompresses some files while it still finds others inside containers
         var analyzed: Set<String> = []
         var settled: Set<String> = []
-        var analysisFinished = false
         var improved: Set<String> = []
         var junk: Set<String> = []
 
@@ -151,20 +154,15 @@ struct CompressFilesIntent: AppIntent, ProgressReportingIntent {
         }
 
         func settle(_ path: String) {
-            guard analyzed.contains(path), settled.insert(path).inserted, analysisFinished else { return }
+            guard analyzed.contains(path), settled.insert(path).inserted else { return }
             reportProgress()
         }
 
         let stream = await chisel.process(files: workingUrls)
         for await event in stream {
             switch event {
-            case .analyzeComplete(let path, _, _, _):
-                analyzed.insert(path)
-            case .start, .finalizeStart:
-                if !analysisFinished {
-                    analysisFinished = true
-                    reportProgress()
-                }
+            case .analyzeComplete(let path, _, _, _, _, _):
+                if analyzed.insert(path).inserted { reportProgress() }
             // a container's own recompression is followed by its final rebuild, which reports the result
             case .finish(let path, let before, let after, _, _, let isContainer) where !isContainer:
                 settle(path)

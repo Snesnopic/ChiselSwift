@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "%lld" : {
       "comment" : "Number of iterations of the zopfli algorithm displayed in the UI.",
       "shouldTranslate" : false
@@ -596,6 +599,10 @@
         }
       }
     },
+    "•" : {
+      "comment" : "A bullet point character used as a visual separator in the UI.",
+      "shouldTranslate" : false
+    },
     "About" : {
       "comment" : "Navigation title for the 'About' section containing app information.",
       "localizations" : {
@@ -856,67 +863,67 @@
         }
       }
     },
-    "After each compression, checks that the content matches the original exactly." : {
+    "After each compression, runs an extra check to make sure the content matches the original exactly." : {
       "comment" : "Detailed explanation of the 'Verify data integrity' setting.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prüft nach jeder Komprimierung, ob der Inhalt genau dem Original entspricht."
+            "value" : "Führt nach jeder Komprimierung eine zusätzliche Prüfung durch, um sicherzustellen, dass der Inhalt genau dem Original entspricht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tras cada compresión, comprueba que el contenido coincide exactamente con el original."
+            "value" : "Tras cada compresión, hace una comprobación adicional para asegurarse de que el contenido coincide exactamente con el original."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Après chaque compression, vérifie que le contenu correspond exactement à l'original."
+            "value" : "Après chaque compression, effectue un contrôle supplémentaire pour s'assurer que le contenu correspond exactement à l'original."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dopo ogni compressione controlla che il contenuto corrisponda esattamente all'originale."
+            "value" : "Dopo ogni compressione fa un controllo extra per assicurarsi che il contenuto corrisponda esattamente all'originale."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "압축할 때마다 내용이 원본과 정확히 일치하는지 확인합니다."
+            "value" : "압축할 때마다 내용이 원본과 정확히 일치하는지 추가로 확인합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controleert na elke compressie of de inhoud precies overeenkomt met het origineel."
+            "value" : "Voert na elke compressie een extra controle uit om zeker te zijn dat de inhoud precies overeenkomt met het origineel."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "После каждого сжатия проверяет, что содержимое точно совпадает с оригиналом."
+            "value" : "После каждого сжатия выполняет дополнительную проверку, чтобы убедиться, что содержимое точно совпадает с оригиналом."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kontrollerar efter varje komprimering att innehållet exakt motsvarar originalet."
+            "value" : "Gör en extra kontroll efter varje komprimering för att säkerställa att innehållet exakt motsvarar originalet."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每次压缩后检查内容是否与原文件完全一致。"
+            "value" : "每次压缩后进行额外检查，确保内容与原文件完全一致。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每次壓縮後檢查內容是否與原始檔案完全相同。"
+            "value" : "每次壓縮後進行額外檢查，確保內容與原始檔案完全相同。"
           }
         }
       }
@@ -982,71 +989,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "原始檔案旁 (a.compressed.pdf)"
-          }
-        }
-      }
-    },
-    "Amount of iterations of the zopfli algorithm on deflate files (pngs, pdfs, archives)." : {
-      "comment" : "Description text for the Zopfli iterations slider.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anzahl der Iterationen des Zopfli-Algorithmus bei Deflate-Dateien (PNG, PDF, Archive)."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Número de iteraciones del algoritmo zopfli en archivos deflate (PNG, PDF, archivos comprimidos)."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nombre d'itérations de l'algorithme zopfli sur les fichiers deflate (PNG, PDF, archives)."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Numero di iterazioni dell'algoritmo zopfli sui file deflate (PNG, PDF, archivi)."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "deflate 파일(PNG, PDF, 압축 파일)에 적용할 zopfli 알고리즘의 반복 횟수입니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aantal iteraties van het zopfli-algoritme op deflate-bestanden (PNG, PDF, archieven)."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Число итераций алгоритма zopfli для файлов deflate (PNG, PDF, архивы)."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Antal iterationer av zopfli-algoritmen på deflate-filer (PNG, PDF, arkiv)."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "对 deflate 文件（PNG、PDF、压缩包）执行 zopfli 算法的迭代次数。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "對 deflate 檔案（PNG、PDF、壓縮檔）執行 zopfli 演算法的迭代次數。"
           }
         }
       }
@@ -1770,6 +1712,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chisel 引擎"
+          }
+        }
+      }
+    },
+    "Chisel found no GPU it can use." : {
+      "comment" : "Footer of the GPU setting when no usable GPU was found; the toggle is disabled.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel hat keine nutzbare GPU gefunden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel no ha encontrado ninguna GPU que pueda usar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel n'a trouvé aucun GPU utilisable."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel non ha trovato una GPU utilizzabile."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel이 사용할 수 있는 GPU를 찾지 못했습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel heeft geen bruikbare GPU gevonden."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel не нашёл подходящего GPU."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel hittade ingen användbar GPU."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel 未找到可用的 GPU。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chisel 找不到可用的 GPU。"
           }
         }
       }
@@ -2875,6 +2882,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在使用 Chisel 壓縮…"
+          }
+        }
+      }
+    },
+    "Convert JPEGs between baseline and progressive" : {
+      "comment" : "Settings toggle: let JPEGs switch between baseline and progressive, whichever is smaller.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JPEGs zwischen Baseline und progressiv umwandeln"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convertir los JPEG entre básico y progresivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convertir les JPEG entre standard et progressif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converti i JPEG tra baseline e progressive"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JPEG를 기본과 프로그레시브 간에 변환"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JPEG's omzetten tussen baseline en progressief"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Преобразовывать JPEG между базовым и прогрессивным"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konvertera JPEG mellan baseline och progressiv"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在基线与渐进式之间转换 JPEG"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在基準與漸進式之間轉換 JPEG"
           }
         }
       }
@@ -4049,71 +4121,6 @@
         }
       }
     },
-    "FLAC files try every block size and predictor instead of working from estimates. They come out slightly smaller, but encoding takes many times longer." : {
-      "comment" : "Footer of the exhaustive FLAC setting.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bei FLAC-Dateien werden alle Blockgrößen und Prädiktoren ausprobiert, statt von Schätzungen auszugehen. Die Dateien werden etwas kleiner, aber die Kodierung dauert um ein Vielfaches länger."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En los archivos FLAC se prueban todos los tamaños de bloque y predictores en lugar de partir de estimaciones. Quedan algo más pequeños, pero la codificación tarda muchas veces más."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour les fichiers FLAC, toutes les tailles de bloc et tous les prédicteurs sont essayés au lieu de partir d'estimations. Les fichiers sont légèrement plus petits, mais l'encodage prend beaucoup plus de temps."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Per i file FLAC vengono provate tutte le dimensioni di blocco e tutti i predittori invece di partire da stime. I file risultano leggermente più piccoli, ma la codifica richiede molto più tempo."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FLAC 파일에 대해 추정값 대신 모든 블록 크기와 예측기를 시도합니다. 파일이 조금 더 작아지지만 인코딩 시간이 몇 배 더 걸립니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voor FLAC-bestanden worden alle blokgroottes en predictors geprobeerd in plaats van uit te gaan van schattingen. Ze worden iets kleiner, maar het coderen duurt vele malen langer."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для файлов FLAC перебираются все размеры блоков и предикторы вместо оценок. Файлы получаются немного меньше, но кодирование занимает во много раз больше времени."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "För FLAC-filer provas alla blockstorlekar och prediktorer i stället för att utgå från uppskattningar. De blir något mindre, men kodningen tar många gånger längre tid."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FLAC 文件会尝试所有块大小和预测器，而不是根据估算进行。文件会略小一些，但编码时间会长很多倍。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FLAC 檔案會嘗試所有區塊大小和預測器，而非依據估算進行。檔案會略小一些，但編碼時間會長上好幾倍。"
-          }
-        }
-      }
-    },
     "Folder" : {
       "comment" : "Shortcuts action parameter: folder to save the compressed files in.",
       "localizations" : {
@@ -5023,6 +5030,136 @@
         }
       }
     },
+    "Iterations by format" : {
+      "comment" : "Settings section header: zopfli iteration counts of their own for some formats.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iterationen nach Format"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iteraciones por formato"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itérations par format"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iterazioni per formato"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "형식별 반복 횟수"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iteraties per formaat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Итерации по форматам"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iterationer per format"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按格式设置迭代次数"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依格式設定反覆次數"
+          }
+        }
+      }
+    },
+    "Iterations of the zopfli algorithm on deflate data. This covers formats such as PNG, PDF and ZIP. A higher number generally means smaller files but a longer processing time." : {
+      "comment" : "Footer of the Zopfli iterations settings.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iterationen des Zopfli-Algorithmus für Deflate-Daten. Das betrifft Formate wie PNG, PDF und ZIP. Eine höhere Zahl bedeutet meist kleinere Dateien, aber eine längere Verarbeitungszeit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iteraciones del algoritmo zopfli sobre datos deflate. Incluye formatos como PNG, PDF y ZIP. Un número más alto suele dar archivos más pequeños, pero con más tiempo de proceso."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itérations de l'algorithme zopfli sur les données deflate. Cela comprend des formats comme PNG, PDF et ZIP. Un nombre plus élevé donne généralement des fichiers plus petits, mais un temps de traitement plus long."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iterazioni dell'algoritmo zopfli sui dati deflate. Comprende formati come PNG, PDF e ZIP. Un numero più alto vuol dire generalmente file più piccoli ma più tempo di elaborazione."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deflate 데이터에 대한 zopfli 알고리즘 반복 횟수입니다. PNG, PDF, ZIP 같은 형식이 해당됩니다. 숫자가 클수록 대체로 파일이 작아지지만 처리 시간이 길어집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iteraties van het zopfli-algoritme op deflate-gegevens. Dit omvat indelingen als PNG, PDF en ZIP. Een hoger getal betekent meestal kleinere bestanden, maar een langere verwerkingstijd."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Итерации алгоритма zopfli для данных deflate. Это касается таких форматов, как PNG, PDF и ZIP. Большее число обычно даёт файлы меньшего размера, но увеличивает время обработки."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iterationer av zopfli-algoritmen på deflate-data. Det omfattar format som PNG, PDF och ZIP. Ett högre tal ger oftast mindre filer men längre bearbetningstid."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zopfli 算法在 deflate 数据上的迭代次数，涉及 PNG、PDF 和 ZIP 等格式。数值越大，文件通常越小，但处理时间越长。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zopfli 演算法在 deflate 資料上的反覆次數，適用於 PNG、PDF 和 ZIP 等格式。數值越大，檔案通常越小，但處理時間越長。"
+          }
+        }
+      }
+    },
     "Iterations on large files" : {
       "comment" : "Label for the Zopfli iterations setting specifically applied to large files.",
       "localizations" : {
@@ -5084,71 +5221,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "大型檔案迭代次數"
-          }
-        }
-      }
-    },
-    "Keep each JPEG baseline or progressive as it is" : {
-      "comment" : "Settings toggle: stop JPEGs from switching between baseline and progressive.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jedes JPEG unverändert als Baseline oder progressiv belassen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantener cada JPEG base o progresivo tal como está"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conserver chaque JPEG de base ou progressif tel quel"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantieni ogni JPEG baseline o progressivo così com'è"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "각 JPEG의 기본 또는 프로그레시브 방식을 그대로 유지"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Laat elke JPEG baseline of progressief zoals hij is"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Оставлять каждый JPEG базовым или прогрессивным, как есть"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Låt varje JPEG förbli baseline eller progressiv som den är"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保持每个 JPEG 原有的基线或渐进式格式"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保持每個 JPEG 原有的基線或漸進式格式"
           }
         }
       }
@@ -5279,6 +5351,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保留 EXIF、XMP、色彩描述檔以及標題和藝人等音訊標籤。關閉後檔案會略小，但會移除大部分非必要資料，包括音訊標籤。"
+          }
+        }
+      }
+    },
+    "Large files" : {
+      "comment" : "Column header in the per-format iterations: the count used for large data.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Große Dateien"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivos grandes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gros fichiers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File grandi"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "큰 파일"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grote bestanden"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Большие файлы"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stora filer"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大文件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大型檔案"
           }
         }
       }
@@ -6197,71 +6334,6 @@
         }
       }
     },
-    "Otherwise each JPEG becomes baseline or progressive, whichever is smaller. The image itself never changes." : {
-      "comment" : "Footer of the setting that keeps each JPEG's scan type.",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Andernfalls wird jedes JPEG zu Baseline oder progressiv, je nachdem, was kleiner ist. Das Bild selbst ändert sich nie."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si no, cada JPEG pasa a ser base o progresivo, lo que ocupe menos. La imagen en sí nunca cambia."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sinon, chaque JPEG devient de base ou progressif, selon ce qui est le plus petit. L'image elle-même ne change jamais."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Altrimenti ogni JPEG diventa baseline o progressivo, scegliendo il più piccolo. L'immagine in sé non cambia mai."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "그렇지 않으면 각 JPEG가 기본 또는 프로그레시브 중 더 작은 쪽으로 바뀝니다. 이미지 자체는 절대 바뀌지 않습니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anders wordt elke JPEG baseline of progressief, afhankelijk van wat kleiner is. De afbeelding zelf verandert nooit."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Иначе каждый JPEG становится базовым или прогрессивным, смотря что меньше. Само изображение никогда не меняется."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annars blir varje JPEG baseline eller progressiv, beroende på vilket som är minst. Själva bilden ändras aldrig."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "否则每个 JPEG 都会变为基线或渐进式中较小的那种。图像本身绝不会改变。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "否則每個 JPEG 都會變為基線或漸進式中較小的那種。影像本身絕不會改變。"
-          }
-        }
-      }
-    },
     "Output mode" : {
       "comment" : "Settings label for choosing where compressed files are saved.",
       "localizations" : {
@@ -6453,6 +6525,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "覆寫原始檔案"
+          }
+        }
+      }
+    },
+    "Performance" : {
+      "comment" : "Settings section header for the GPU option.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leistung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Performances"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prestazioni"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "성능"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prestaties"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Производительность"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prestanda"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "性能"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "效能"
           }
         }
       }
@@ -8470,6 +8607,71 @@
         }
       }
     },
+    "Speeds up FLAC compression in exhaustive mode." : {
+      "comment" : "Footer of the GPU setting.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschleunigt die FLAC-Komprimierung im erschöpfenden Modus."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acelera la compresión de FLAC en modo exhaustivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accélère la compression FLAC en mode exhaustif."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocizza la compressione dei FLAC in modalità esaustiva."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 탐색 모드의 FLAC 압축 속도를 높입니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versnelt de FLAC-compressie in de uitputtende modus."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ускоряет сжатие FLAC в режиме исчерпывающего поиска."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snabbar upp FLAC-komprimeringen i uttömmande läge."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加快穷举模式下的 FLAC 压缩。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加快窮舉模式下的 FLAC 壓縮。"
+          }
+        }
+      }
+    },
     "Start" : {
       "comment" : "Button label to begin the compression process.",
       "localizations" : {
@@ -9312,6 +9514,71 @@
         }
       }
     },
+    "The smallest possible FLAC files, but compression takes thousands of times longer." : {
+      "comment" : "Footer of the exhaustive FLAC setting.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die kleinstmöglichen FLAC-Dateien, aber die Komprimierung dauert tausende Male länger."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los archivos FLAC más pequeños posibles, pero la compresión tarda miles de veces más."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fichiers FLAC les plus petits possibles, mais la compression prend des milliers de fois plus de temps."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File FLAC più piccoli possibile, ma il tempo di compressione diventa migliaia di volte più lungo."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FLAC 파일을 가능한 한 가장 작게 만들지만 압축 시간이 수천 배 길어집니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De kleinst mogelijke FLAC-bestanden, maar de compressie duurt duizenden keren langer."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минимально возможные файлы FLAC, но сжатие занимает в тысячи раз больше времени."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minsta möjliga FLAC-filer, men komprimeringen tar tusentals gånger längre tid."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成尽可能小的 FLAC 文件，但压缩时间会增加数千倍。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "產生盡可能小的 FLAC 檔案，但壓縮時間會增加數千倍。"
+          }
+        }
+      }
+    },
     "The temporary file has been cleaned up by the system." : {
       "comment" : "Error message when a working file is unexpectedly deleted by the OS.",
       "localizations" : {
@@ -9698,6 +9965,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用加入按鈕選擇要壓縮的檔案。"
+          }
+        }
+      }
+    },
+    "Use the GPU (experimental)" : {
+      "comment" : "Settings toggle: hand work to the GPU where there is one.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU verwenden (experimentell)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar la GPU (experimental)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser le GPU (expérimental)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la GPU (sperimentale)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPU 사용(실험적)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De GPU gebruiken (experimenteel)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Использовать GPU (экспериментально)"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använd GPU:n (experimentellt)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 GPU（实验性）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 GPU（實驗性）"
           }
         }
       }
@@ -10222,6 +10554,136 @@
         }
       }
     },
+    "When selected, tries both baseline and progressive and keeps the smaller one. Leave it unselected to guarantee maximum compatibility." : {
+      "comment" : "Footer of the JPEG scan type setting.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn ausgewählt, werden Baseline und progressiv ausprobiert und die kleinere Variante behalten. Für maximale Kompatibilität nicht auswählen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si está seleccionado, prueba tanto básico como progresivo y se queda con el que ocupe menos. Déjalo sin seleccionar para garantizar la máxima compatibilidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si l'option est cochée, essaie à la fois standard et progressif et garde le plus petit. Laissez-la décochée pour garantir une compatibilité maximale."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se selezionato, prova sia baseline che progressive e prende quello che pesa di meno. Lascia deselezionato se vuoi garantire la compatibilità massima."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택하면 기본과 프로그레시브를 모두 시도해 더 작은 쪽을 사용합니다. 최대 호환성을 보장하려면 선택하지 마세요."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indien ingeschakeld, worden zowel baseline als progressief geprobeerd en blijft de kleinste over. Laat dit uitgeschakeld voor maximale compatibiliteit."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если выбрано, пробует и базовый, и прогрессивный вариант и оставляет меньший. Не выбирайте, если нужна максимальная совместимость."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När det är markerat provas både baseline och progressiv och den minsta behålls. Lämna omarkerat för att garantera maximal kompatibilitet."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选中后，会同时尝试基线和渐进式，并保留较小的一种。如需保证最大兼容性，请不要选中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取後，會同時嘗試基準與漸進式，並保留較小的一種。若要確保最大相容性，請不要選取。"
+          }
+        }
+      }
+    },
+    "ZIP and Office" : {
+      "comment" : "Row of the per-format iterations: zip archives and the formats built on them, such as Office documents.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP und Office"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP y Office"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP et Office"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP e Office"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP 및 Office"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP en Office"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP и Office"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP och Office"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP 和 Office"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZIP 和 Office"
+          }
+        }
+      }
+    },
     "Zopfli / Deflate" : {
       "comment" : "Header for settings related to the Zopfli and Deflate compression algorithms.",
       "localizations" : {
@@ -10286,10 +10748,6 @@
           }
         }
       }
-    },
-    "•" : {
-      "comment" : "A bullet point character used as a visual separator in the UI.",
-      "shouldTranslate" : false
     }
   },
   "version" : "1.2"

@@ -68,11 +68,18 @@ final class ChiselViewModel {
     @AppStorage("copyUnchanged") private var copyUnchanged: Bool = false
     @ObservationIgnored
     @AppStorage("keepModificationTime") private var keepModificationTime: Bool = false
+    @ObservationIgnored
+    @AppStorage("useGpu") private var useGpu: Bool = false
+    @ObservationIgnored
+    @AppStorage(FormatIterationsSetting.key) private var formatIterations: String = ""
     var sessionAuthorizedFolders: Set<URL> = []
     // why the last run couldn't start, for the views to show
     var startError: String?
     @ObservationIgnored
     private var runLayoutBase: URL?
+    // sizes chisel found while analyzing, for the rows of files inside containers
+    @ObservationIgnored
+    private var analyzedSizes: [String: Int64] = [:]
 
     func saveBookmark(for url: URL) {
             do {
@@ -239,6 +246,7 @@ final class ChiselViewModel {
         guard !pendingItems.isEmpty else { return }
 
         runLayoutBase = nil
+        analyzedSizes = [:]
         if outputMode == .outputFolder && !dryRun {
             let base = OutputMode.layoutBase(pendingItems.map { $0.importFolder ?? $0.url.deletingLastPathComponent() })
             guard let outputFolder = getOutputFolderURL() else {
@@ -280,6 +288,8 @@ final class ChiselViewModel {
             progressiveJpeg: progressiveJpeg,
             exhaustiveFlac: exhaustiveFlac,
             keepModificationTime: keepModificationTime,
+            useGpu: useGpu,
+            formatIterations: FormatIterationsSetting.parse(formatIterations),
             dryRun: dryRun,
             threads: UInt32(threads)
         )
@@ -312,7 +322,8 @@ final class ChiselViewModel {
                     }
                 }
 
-            case .analyzeComplete(let path, let extracted, let numChildren, let parentContainer):
+            case .analyzeComplete(let path, let extracted, let numChildren, let size, _, let parentContainer):
+                if parentContainer != nil { analyzedSizes[path] = Int64(size) }
                 guard extracted else { break }
                 registerContainer(path: path, numChildren: numChildren, parentContainer: parentContainer)
 
@@ -591,7 +602,7 @@ final class ChiselViewModel {
         var localItems = items
         var logsToAppend: [String] = []
 
-        // files still waiting for analysis when the stop arrived get no event; the rest do, and containers settle their contents
+        // since chisel 2.4.0 every file not done when the stop arrived gets an interrupted skip; this catches anything left
         func traverseAndMark(nodes: inout [FileItem]) {
             for i in 0..<nodes.count {
                 let currentStatus = nodes[i].status
@@ -778,7 +789,7 @@ final class ChiselViewModel {
                             url: childURL,          // for extracted files, original and temp are the same
                             tempURL: childURL,      // they only exist in the temp directory
                             status: .pending,
-                            size: 0,
+                            size: analyzedSizes[path] ?? 0,
                             originalExtension: childURL.pathExtension.lowercased()
                         )
                         action(&nodes[idx], &newChild, false)
@@ -832,7 +843,7 @@ final class ChiselViewModel {
         let snapshot = self.items
         let completed = snapshot.filter {
             switch $0.status {
-            case .completed, .noGain, .error, .skipped: return true
+            case .completed, .simulated, .noGain, .error, .skipped, .stopped: return true
             default: return false
             }
         }.count
